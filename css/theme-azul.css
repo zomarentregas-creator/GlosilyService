@@ -312,3 +312,4 @@ section[id]{scroll-margin-top:112px}
 .gc2{top:47%}
 @media(max-width:1000px){.gc1{right:1%;top:20%}.gc2{top:40%}.hx-copy{top:auto}}
 @media(max-width:760px){.hx-title .giant{font-size:21.5vw}.hx-copy{margin:8px 0 0}}
+.hero h1.hx-title{max-width:none;font-size:inherit;text-wrap:nowrap}
