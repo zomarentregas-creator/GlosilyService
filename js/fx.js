@@ -24,7 +24,11 @@ const rim=new THREE.PointLight(0x3b8cff,4,25);rim.position.set(-4,1,-3);S.add(ri
 const rr=(w,h,q)=>{const s=new THREE.Shape(),x=w/2,y=h/2;s.moveTo(-x+q,-y);s.lineTo(x-q,-y);s.quadraticCurveTo(x,-y,x,-y+q);s.lineTo(x,y-q);s.quadraticCurveTo(x,y,x-q,y);s.lineTo(-x+q,y);s.quadraticCurveTo(-x,y,-x,y-q);s.lineTo(-x,-y+q);s.quadraticCurveTo(-x,-y,-x+q,-y);return s};
 const part=(w,h,q,d,col,x,y,z)=>{const g=new THREE.ExtrudeGeometry(rr(w,h,q),{depth:d,bevelThickness:.14,bevelSize:.14,bevelSegments:6,curveSegments:20});g.center();const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:col,roughness:.6,metalness:.08}));m.position.set(x,y,z);return m};
 const bag=new THREE.Group();
-bag.add(part(2,2.7,.75,1,0x15306b,0,0,0),part(1.5,1.1,.4,.25,0x2358c4,0,-.75,.62),part(.5,1.2,.25,.45,0x0f2150,-1.15,-.7,.05),part(.5,1.2,.25,.45,0x0f2150,1.15,-.7,.05));
+const body=part(2,2.7,.75,1,0x15306b,0,0,0),front=part(1.5,1.1,.4,.25,0x2358c4,0,-.75,.62);
+bag.add(body,front,part(.5,1.2,.25,.45,0x0f2150,-1.15,-.7,.05),part(.5,1.2,.25,.45,0x0f2150,1.15,-.7,.05));
+// Variantes ao tocar nos cartões do topo: Mochilas, Electrónicos, Por encomenda
+const VAR=[[0x15306b,0x2358c4,[1,1,1]],[0x0d1424,0x6db3ff,[1.18,.82,1.05]],[0x2f78f0,0xbfe0ff,[.92,1.08,1]]].map(v=>({b:new THREE.Color(v[0]),f:new THREE.Color(v[1]),s:new THREE.Vector3(...v[2])}));
+let tv=VAR[0];window.glosilyFx={variant(i){tv=VAR[i]||VAR[0];if(rm)draw()}};
 const cuM=new THREE.MeshStandardMaterial({color:0x7ab8ff,roughness:.3,metalness:.8});
 const handle=new THREE.Mesh(new THREE.TorusGeometry(.38,.07,14,28,Math.PI),cuM);handle.position.set(0,1.55,0);bag.add(handle);
 const zip=new THREE.Mesh(new THREE.BoxGeometry(1.3,.04,.05),cuM);zip.position.set(0,-.3,.8);bag.add(zip);
@@ -45,6 +49,7 @@ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/inner
 const size=()=>{const w=hero.clientWidth,h=hero.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.position.set(0,.4,10+Math.max(0,1-C.aspect)*7);C.lookAt(0,-.2,0);C.updateProjectionMatrix();const wd=w/h>1.15;G.position.set(wd?2.7:0,wd?-.3:-2.2,0);const k=wd?.8:.62;G.userData.k=k;draw()};
 const clock=new THREE.Clock();
 function draw(){const t=clock.getElapsedTime(),p=Math.min(scrollY/hero.clientHeight,1);
+  body.material.color.lerp(tv.b,.08);front.material.color.lerp(tv.f,.08);bag.scale.lerp(tv.s,.08);
   bag.rotation.y=t*.45+mx*1.2+p*3;bag.rotation.x=my*.25;bag.position.y=Math.sin(t*1.2)*.12;
   G.scale.setScalar((G.userData.k||.8)*(1-p*.3));r1.scale.setScalar(1+Math.sin(t)*.03);r2.rotation.z=t*.1;globe.rotation.y=t*.08;bx.forEach(m=>{const a=m.userData.a+t*.35;m.position.set(Math.cos(a)*3.7,Math.sin(a)*3.7,0);m.rotation.z=a+Math.PI/2});pts.rotation.y=t*.03;R.render(S,C)}
 new ResizeObserver(size).observe(hero);

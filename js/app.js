@@ -34,10 +34,11 @@ function selectProduct(p){
 }
 
 async function loadPublicSettings(){
-  if(!db)return;
-  const {data}=await db.from('settings').select('whatsapp,email').eq('id',true).maybeSingle();
-  if(!data)return;
-  settings={whatsapp:data.whatsapp||'',email:data.email||''};
+  let data=null;
+  if(db){try{({data}=await db.from('settings').select('whatsapp,email').eq('id',true).maybeSingle())}catch(e){}}
+  const B=(window.GLOSILY_CONTENT||{}).business||{};
+  settings={whatsapp:(data&&data.whatsapp)||B.whatsapp||'',email:(data&&data.email)||B.email||''};
+  if(!settings.whatsapp&&!settings.email)return;
   window.GLOSILY_SETTINGS=settings;
   document.dispatchEvent(new Event('glosily:settings'));
   if(settings.whatsapp){
@@ -76,7 +77,7 @@ function showConfirm(code){
 $('copyCode').addEventListener('click',async()=>{
   const c=$('confirmCode').textContent,b=$('copyCode');
   try{await navigator.clipboard.writeText(c)}catch(e){const r=document.createRange();r.selectNodeContents($('confirmCode'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')}catch(_){}}
-  b.textContent=T('Copiado ✓');setTimeout(()=>b.textContent=T('Copiar'),2500);
+  b.textContent=T('Copiado ✓');track('copy_code');setTimeout(()=>b.textContent=T('Copiar'),2500);
 });
 $('trackLink').addEventListener('click',e=>{
   e.preventDefault();$('trackCode').value=$('confirmCode').textContent;
@@ -339,11 +340,14 @@ async function loadEventStats(){
   const el=$('overviewText');if(!db)return;
   const {data,error}=await db.from('events').select('name').gte('created_at',new Date(Date.now()-30*864e5).toISOString()).limit(20000);
   if(error||!data)return;
-  const c=n=>data.filter(e=>e.name===n).length,v=c('pageview'),q=c('quote_submitted');
-  el.insertAdjacentHTML('beforeend',`<h3 style="margin:24px 0 0">Visitas e acções (últimos 30 dias)</h3><div class="stats" style="margin-top:12px"><div class="stat"><span>Visitas</span><strong>${v}</strong></div><div class="stat"><span>Pedidos enviados</span><strong>${q}</strong></div><div class="stat"><span>Conversão</span><strong>${v?(q/v*100).toFixed(1):0}%</strong></div><div class="stat"><span>Cliques WhatsApp</span><strong>${c('wa_click')}</strong></div></div><p style="font-size:12px;color:#68736f">Consultas de pedido: ${c('track_used')} · Detalhes de produto: ${c('product_view')}. Sem cookies nem dados pessoais; respeita Do Not Track.</p>`);
+  const c=n=>data.filter(e=>e.name===n).length,v=c('pageview'),q=c('quote_submitted'),fs=c('form_start');
+  el.insertAdjacentHTML('beforeend',`<h3 style="margin:24px 0 0">Visitas e acções (últimos 30 dias)</h3><div class="stats" style="margin-top:12px"><div class="stat"><span>Visitas</span><strong>${v}</strong></div><div class="stat"><span>Pedidos enviados</span><strong>${q}</strong></div><div class="stat"><span>Conversão</span><strong>${v?(q/v*100).toFixed(1):0}%</strong></div><div class="stat"><span>Cliques WhatsApp</span><strong>${c('wa_click')}</strong></div></div><div class="stats" style="margin-top:12px"><div class="stat"><span>Começaram o formulário</span><strong>${fs}</strong></div><div class="stat"><span>Desistiram a meio</span><strong>${fs?Math.max(0,Math.round((1-q/fs)*100)):0}%</strong></div><div class="stat"><span>Usaram "Ajude-me a escolher"</span><strong>${c('help_used')}</strong></div><div class="stat"><span>Cliques em categorias</span><strong>${c('category_click')}</strong></div></div><p style="font-size:12px;color:#68736f">Consultas de pedido: ${c('track_used')} · Detalhes de produto: ${c('product_view')} · Códigos copiados: ${c('copy_code')}. Sem cookies nem dados pessoais; respeita Do Not Track.</p>`);
 }
 
 loadPublicSettings();
 
 document.addEventListener('focusin',e=>{if(e.target.matches('input,select,textarea'))document.body.classList.add('typing')});
 document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches('input,select,textarea'))document.body.classList.remove('typing')},50));
+
+// Medição de desistências: marca quem começa a preencher o formulário (uma vez por visita)
+$('leadForm').addEventListener('focusin',()=>{try{if(sessionStorage.getItem('fs'))return;sessionStorage.setItem('fs','1')}catch(e){}track('form_start')});

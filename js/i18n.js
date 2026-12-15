@@ -28,7 +28,20 @@ const D={
 'Pedido registado. O seu código é ':'Request registered. Your code is ','. Guarde-o: com os últimos 4 dígitos do seu telefone, permite acompanhar o pedido.':'. Keep it: with the last 4 digits of your phone, it lets you track the order.',
 'Não foi possível consultar agora. Tente novamente em instantes.':'We could not check right now. Please try again shortly.','Não encontrámos nenhum pedido com esses dados. Confirme o código e os 4 últimos dígitos do telefone.':'We found no order with those details. Check the code and the last 4 digits of the phone.',
 'Pedido de ':'Order of ',' · actualizado a ':' · updated on ','Este pedido foi cancelado. Contacte-nos para mais informação.':'This order was cancelled. Contact us for more information.',
-'Acompanhar':'Track','Escolher':'Choose','Pedir':'Request','Passos do pedido':'Request steps','Ajude-me a escolher':'Help me choose','Fechar':'Close','Cotação':'Quote','Área da equipa':'Team area','Mostrar preferências':'Show preferences',
+'Acompanhar':'Track','China → Moçambique · Importação por encomenda':'China → Mozambique · Import to order','Importamos da China por encomenda.':'We import from China to order.',
+'Procura produtos da China com segurança e ao melhor preço? Nós tratamos de tudo por si.':'Looking for products from China, safely and at the best price? We handle everything for you.',
+'Electrónicos, electrodomésticos, acessórios, ferramentas, vestuário, peças e muito mais. Envio por via aérea ou marítima, com acompanhamento até à entrega.':'Electronics, home appliances, accessories, tools, clothing, parts and much more. Shipping by air or sea, with tracking until delivery.',
+'Pedir orçamento':'Request a quote','Orçamento':'Quote','Ver produtos':'See products','Mochilas':'Backpacks','Escola e trabalho':'School and work','Electrónicos':'Electronics','Som, luz e mais':'Sound, light and more','Por encomenda':'To order','Qualquer produto':'Any product',
+'Catálogo':'Catalogue','Alguns dos nossos produtos.':'Some of our products.','Os produtos com "Entrega imediata" já estão disponíveis. Os outros, e tudo o que não está aqui, importamos por encomenda.':'Products marked "Immediate delivery" are already available. The others, and anything not shown here, we import to order.',
+'Diga-nos o que procura. Nós tratamos de tudo.':'Tell us what you need. We handle everything.','Envie o nome, uma foto ou um link do produto. Procuramos fornecedores confiáveis e enviamos o orçamento.':'Send the name, a photo or a link of the product. We find reliable suppliers and send you the quote.',
+'Compra personalizada':'Personalised purchase','Compramos exactamente o produto que pediu, no modelo, cor e quantidade certos.':'We buy exactly the product you asked for, in the right model, colour and quantity.',
+'Fornecedores confiáveis':'Reliable suppliers','Escolhemos com quem trabalhar na China para que compre com segurança.':'We choose who we work with in China so you can buy safely.',
+'Envio por via aérea ou marítima':'Shipping by air or sea','Mais rápido pelo ar ou mais económico pelo mar: a escolha é sua.':'Faster by air or cheaper by sea: the choice is yours.',
+'Acompanhamento até à entrega':'Tracking until delivery','Acompanhe cada fase da encomenda aqui no site, com o seu código.':'Follow each stage of your order here on the site, with your code.','Contentores num porto':'Containers in a port',
+'Faça a sua encomenda connosco.':'Place your order with us.','Diga-nos o que procura e quantas unidades. Respondemos com o orçamento e tratamos de tudo: compra, envio e acompanhamento até à entrega.':'Tell us what you need and how many units. We reply with a quote and handle everything: purchase, shipping and tracking until delivery.',
+'Também pode pedir produtos que não estejam no catálogo: envie o nome, uma foto ou um link.':'You can also request products that are not in the catalogue: send the name, a photo or a link.',
+'Nome do produto, modelo, cor, link de referência...':'Product name, model, colour, reference link...','China':'China','Moçambique':'Mozambique',
+'Escolher':'Choose','Pedir':'Request','Passos do pedido':'Request steps','Ajude-me a escolher':'Help me choose','Fechar':'Close','Cotação':'Quote','Área da equipa':'Team area','Mostrar preferências':'Show preferences',
 'Pedido recebido!':'Request received!','Guarde este código. Com ele e os 4 últimos dígitos do seu telefone, acompanha o pedido aqui no site.':'Keep this code. With it and the last 4 digits of your phone, you can track the order here on the site.',
 'Copiar':'Copy','Copiado ✓':'Copied ✓','Enviar para o meu WhatsApp':'Send to my WhatsApp','Ver o estado do pedido':'See order status','O que acontece a seguir':'What happens next',
 'A nossa equipa analisa o seu pedido.':'Our team reviews your request.','Recebe a cotação com preço, prazo e condições pelo canal que escolheu.':'You get the quote with price, lead time and terms through the channel you chose.',
@@ -41,7 +54,7 @@ const get=(k,d)=>{try{return localStorage.getItem(k)}catch(e){return d}},put=(k,
 let lang=get('lang')==='en'?'en':'pt';
 window.glosilyT=s=>(lang==='en'&&D[s])||s;
 document.querySelectorAll('select option').forEach(o=>{if(!o.hasAttribute('value'))o.value=o.textContent.trim()});
-const SC='header,main,footer,.dock,.skip,.guide',DYN='#catalog,#filters,#faqList,#quotes,#estimate,#trackResult,#pBody,#facts,#contactList,#footContact,#confirmCode,#responseNote,#helpBody';
+const SC='header,main,footer,.dock,.skip,.guide',DYN='#catalog,#filters,#faqList,#quotes,#estimate,#trackResult,#pBody,#facts,#contactList,#footContact,#confirmCode,#responseNote,#helpBody,#cats,#catCredit,#shipCredit';
 const orig=new WeakMap(),T=document.title,M=document.querySelector('meta[name=description]'),MD=M&&M.content;
 function walk(){
   document.querySelectorAll(SC).forEach(root=>{
@@ -64,8 +77,8 @@ function walk(){
 }
 function apply(){
   document.documentElement.lang=lang;walk();
-  document.title=lang==='en'?'GlosilyService — Backpacks and accessories':T;
-  if(M)M.content=lang==='en'?'Import of backpacks, folders and accessories. Request a quote or talk to our team.':MD;
+  document.title=lang==='en'?'GlosilyService — Import from China to order':T;
+  if(M)M.content=lang==='en'?'We import from China to order: electronics, home appliances, accessories, tools, clothing, parts and more.':MD;
   $b.textContent=lang==='en'?'PT':'EN';
   document.dispatchEvent(new Event('glosily:lang'));
   walk();
