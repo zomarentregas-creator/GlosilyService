@@ -235,3 +235,25 @@ section[id]{scroll-margin-top:112px}
 /* Acertos depois de publicar */
 .step .num{background:none;width:auto;height:auto;display:block;border-radius:0}
 .stock{top:auto;bottom:12px}
+/* Topo: fundo com foto, degradê e luz que segue o ponteiro; título em fonte alta */
+.hero{isolation:isolate}
+.hero:before{z-index:1}
+.hero-bg{position:absolute;inset:-4%;z-index:0;overflow:hidden;background:#040d24 url("https://images.unsplash.com/photo-1613690399151-65ea69478674?auto=format&fit=crop&w=1600&q=60") 70% 50%/cover no-repeat;transform:translate3d(calc(var(--px,0)*-18px),calc(var(--py,0)*-12px),0) scale(1.04);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.hero-bg:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#040d24 0%,#040d24f2 30%,#061a4ccc 55%,#0b2f8a80 80%,#2f78f040 100%),linear-gradient(0deg,#040d24 0%,transparent 35%)}
+.hero-bg .aur{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:screen;animation:aur 18s ease-in-out infinite alternate}
+.hero-bg .a1{width:46vw;height:46vw;left:38%;top:-18%;background:radial-gradient(circle,#2f78f0,transparent 65%)}
+.hero-bg .a2{width:38vw;height:38vw;left:62%;top:45%;background:radial-gradient(circle,#00c2ff,transparent 65%);animation-duration:24s;animation-direction:alternate-reverse}
+.hero-bg .spot{position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,70%) var(--my,40%),#6db3ff38,transparent 60%);transition:background .2s}
+@keyframes aur{from{transform:translate(0,0) scale(1)}to{transform:translate(-12%,10%) scale(1.15)}}
+#gl{z-index:1}.hero-art{z-index:1}.hero-copy{z-index:2}
+.hero h1{font:400 clamp(56px,8.4vw,112px)/.9 "Bebas Neue",Sora,"Arial Narrow",sans-serif;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance;max-width:640px}
+.hero h1 .hl{background:linear-gradient(90deg,#6db3ff,#bfe0ff 50%,#3d86ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(15px,1.5vw,18px);color:#cfe1ff;max-width:460px}
+.hero-credit{position:absolute;right:16px;bottom:10px;z-index:2;font-size:10.5px;color:#93aad299}.hero-credit a{color:inherit;text-decoration:underline}
+@media(max-width:760px){
+  .hero-bg{background-image:url("https://images.unsplash.com/photo-1613690399151-65ea69478674?auto=format&fit=crop&w=900&q=55");background-position:60% 50%}
+  .hero-bg:before{background:linear-gradient(180deg,#040d24e6 0%,#040d24bf 45%,#040d24f2 100%)}
+  .hero-bg .aur{filter:blur(50px);opacity:.45}.hero-bg .a1{width:80vw;height:80vw;left:20%}.hero-bg .a2{width:70vw;height:70vw;left:10%;top:60%}
+  .hero h1{font-size:clamp(50px,14vw,72px)}.hero-credit{right:auto;left:12px;bottom:6px}
+}
+@media(prefers-reduced-motion:reduce){.hero-bg{transform:none}}

@@ -67,3 +67,11 @@ document.querySelectorAll('.svc .card').forEach((c,i)=>['pointerenter','focus','
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.close()});
 document.addEventListener('glosily:lang',()=>{if(dlg.open)render()});
 })();
+// Topo interactivo: a luz e o fundo seguem o ponteiro (no telemóvel, o toque)
+(()=>{
+const h=document.querySelector('.hero'),bg=h&&h.querySelector('.hero-bg');if(!h||!bg)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+let raf=0;const set=(x,y)=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const r=h.getBoundingClientRect(),px=(x-r.left)/r.width,py=(y-r.top)/r.height;bg.style.setProperty('--mx',px*100+'%');bg.style.setProperty('--my',py*100+'%');bg.style.setProperty('--px',(px-.5).toFixed(3));bg.style.setProperty('--py',(py-.5).toFixed(3))})};
+h.addEventListener('pointermove',e=>set(e.clientX,e.clientY),{passive:true});
+h.addEventListener('pointerleave',()=>{bg.style.setProperty('--px',0);bg.style.setProperty('--py',0)});
+})();

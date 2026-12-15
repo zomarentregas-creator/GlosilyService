@@ -19,9 +19,9 @@
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Sora:wght@300;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=8">
-<link rel="stylesheet" href="css/theme-azul.css?v=8">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700&family=Sora:wght@300;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=9">
+<link rel="stylesheet" href="css/theme-azul.css?v=9">
 </head>
 <body>
 <a class="skip" href="#produtos">Saltar para o conteúdo</a>
@@ -32,14 +32,13 @@
 <nav class="guide" id="guide" aria-label="Passos do pedido"><a href="#produtos" data-step="1"><i>1</i>Escolher</a><a href="#contacto" data-step="2"><i>2</i>Pedir</a><a href="#acompanhar" data-step="3"><i>3</i>Acompanhar</a></nav>
 
 <main>
-<section class="hero"><canvas id="gl" aria-hidden="true"></canvas>
-  <div class="hero-copy"><p class="kicker">China → Moçambique · Importação por encomenda</p><h1>Importamos da China por encomenda.</h1>
-    <p class="sub">Procura produtos da China com segurança e ao melhor preço? Nós tratamos de tudo por si.</p>
-    <p>Electrónicos, electrodomésticos, acessórios, ferramentas, vestuário, peças e muito mais. Envio por via aérea ou marítima, com acompanhamento até à entrega.</p>
+<section class="hero"><div class="hero-bg" aria-hidden="true"><i class="aur a1"></i><i class="aur a2"></i><i class="spot"></i></div><canvas id="gl" aria-hidden="true"></canvas>
+  <div class="hero-copy"><p class="kicker">China → Moçambique · Importação por encomenda</p><h1>Importamos <span class="hl">da China</span> por encomenda.</h1>
+    <p class="sub">Compra, envio aéreo ou marítimo e entrega: nós tratamos de tudo por si.</p>
     <div class="actions"><a class="btn" href="#contacto">Pedir orçamento</a><a class="btn outline" href="#produtos">Ver produtos</a></div>
     <div class="svc"><button class="card on" onclick="glosilyFilter('Mochilas')"><svg viewBox="0 0 24 24"><path d="M9 6a3 3 0 016 0M6 9a3 3 0 013-3h6a3 3 0 013 3v11H6zM9 15h6"/></svg><b>Mochilas</b><small>Escola e trabalho</small></button><button class="card" onclick="glosilyFilter('Electrónicos')"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="3"/><circle cx="12" cy="14" r="3"/><path d="M12 7h.01"/></svg><b>Electrónicos</b><small>Som, luz e mais</small></button><button class="card" onclick="selectProduct('Outro produto / pedido personalizado')"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></svg><b>Por encomenda</b><small>Qualquer produto</small></button></div>
   </div>
-  <div class="hero-art" aria-hidden="true"><div class="hero-bag"></div></div></section>
+  <div class="hero-art" aria-hidden="true"><div class="hero-bag"></div></div><small class="hero-credit">Foto: <a href="https://unsplash.com/@ventiviews?utm_source=glosilyservice&amp;utm_medium=referral" target="_blank" rel="noopener">Venti Views</a> no Unsplash</small></section>
 
 <section id="produtos"><div class="wrap">
   <div class="section-head"><div><div class="tag">Catálogo</div><h2>Alguns dos nossos produtos.</h2></div><div class="head-side"><p>Os produtos com "Entrega imediata" já estão disponíveis. Os outros, e tudo o que não está aqui, importamos por encomenda.</p><button type="button" class="btn outline help-btn" id="helpBtn">Ajude-me a escolher</button></div></div>
@@ -122,11 +121,11 @@
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
 <script src="js/config.js"></script>
-<script src="js/app.js?v=8"></script>
-<script src="js/content.js?v=8"></script>
-<script src="js/catalog.js?v=8"></script>
-<script src="js/guide.js?v=8"></script>
-<script src="js/i18n.js?v=8"></script>
-<script src="js/fx.js?v=8"></script>
+<script src="js/app.js?v=9"></script>
+<script src="js/content.js?v=9"></script>
+<script src="js/catalog.js?v=9"></script>
+<script src="js/guide.js?v=9"></script>
+<script src="js/i18n.js?v=9"></script>
+<script src="js/fx.js?v=9"></script>
 </body>
 </html>
