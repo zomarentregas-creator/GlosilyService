@@ -177,3 +177,19 @@ section[id]{scroll-margin-top:72px}
 .dock,.wa-float{transition:opacity .2s}
 /* Modo claro para os blocos novos */
 [data-theme=light] :is(.fact,.code-box){background:#fff;box-shadow:0 8px 30px #0c1c4010}
+/* Guia de 3 passos, fixo por baixo do cabeçalho depois do topo */
+.guide{position:fixed;top:64px;left:0;right:0;z-index:9;display:flex;justify-content:center;gap:6px;padding:6px 12px;background:#040d24d9;border-bottom:1px solid var(--g);backdrop-filter:blur(12px);transform:translateY(-110%);opacity:0;transition:transform .3s,opacity .3s;pointer-events:none}
+.guide.show{transform:none;opacity:1;pointer-events:auto}
+.guide a{display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:30px;color:#93aad2;font-size:12.5px;font-weight:500}
+.guide a i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:1px solid #ffffff40;font-size:11px}
+.guide a.done{color:#e3edff}.guide a.done i{background:#2f78f0;border-color:#2f78f0;color:#fff}
+.guide a.now{background:#2f78f033;color:#fff}.guide a.now i{background:#6db3ff;border-color:#fff;color:#040d24}
+section[id]{scroll-margin-top:112px}
+@media(max-width:520px){.guide{gap:2px;padding:5px 6px}.guide a{padding:5px 9px;font-size:12px;gap:6px}}
+/* Assistente "Ajude-me a escolher" */
+.head-side{display:grid;gap:14px;justify-items:start;max-width:420px}
+.help-btn{font-size:13px}
+.help-step{font-size:12px;color:var(--sky)!important;margin:0 0 4px}
+.help-opts{display:grid;gap:8px;margin:16px 0}.help-opts .chip{text-align:left;padding:12px 16px;border-radius:12px}
+#helpDlg .confirm-actions{margin-top:16px}
+[data-theme=light] .pdlg .chip{background:#fff;color:#0c1c40;border-color:#0c1c4033}

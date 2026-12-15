@@ -29,6 +29,7 @@
   <a class="brand" href="#">Glosily<span>Service.</span></a>
   <div class="navright"><a class="pill" href="#acompanhar"><span class="lg">Acompanhar pedido</span><span class="sm">Acompanhar</span></a><a class="btn" href="#contacto"><span class="lg">Solicitar cotação</span><span class="sm">Cotação</span></a></div>
 </div></header>
+<nav class="guide" id="guide" aria-label="Passos do pedido"><a href="#produtos" data-step="1"><i>1</i>Escolher</a><a href="#contacto" data-step="2"><i>2</i>Pedir</a><a href="#acompanhar" data-step="3"><i>3</i>Acompanhar</a></nav>
 
 <main>
 <section class="hero"><canvas id="gl" aria-hidden="true"></canvas>
@@ -41,7 +42,7 @@
   <div class="hero-art" aria-hidden="true"><div class="hero-bag"></div></div></section>
 
 <section id="produtos"><div class="wrap">
-  <div class="section-head"><div><div class="tag">Catálogo em destaque</div><h2>Escolha o que precisa.</h2></div><p>Estes são exemplos de produtos. Envie-nos o modelo, quantidade ou referência que procura para receber uma cotação personalizada.</p></div>
+  <div class="section-head"><div><div class="tag">Catálogo em destaque</div><h2>Escolha o que precisa.</h2></div><div class="head-side"><p>Estes são exemplos de produtos. Envie-nos o modelo, quantidade ou referência que procura para receber uma cotação personalizada.</p><button type="button" class="btn outline help-btn" id="helpBtn">Ajude-me a escolher</button></div></div>
   <div class="filters" id="filters" hidden></div>
   <div class="products" id="catalog">
     <article class="product"><div class="product-art"><div class="mini-bag"></div></div><div class="product-info"><h3>Mochila urbana</h3><p>Design versátil para o dia-a-dia, trabalho ou universidade.</p><div class="product-bottom"><span class="price">Sob cotação</span><button class="small-btn" onclick="selectProduct('Mochila urbana')">Tenho interesse ↗</button></div></div></article>
@@ -111,6 +112,7 @@
 <div class="modal" id="leadModal"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h3 id="modalTitle">Novo cliente</h3><button class="close" onclick="closeLeadModal()" aria-label="Fechar">✕</button></div><form id="crmForm" class="modal-form">
 <input type="hidden" id="editId"><div class="field"><label>Nome *</label><input id="crmName" required></div><div class="field"><label>Telefone / WhatsApp *</label><input id="crmPhone" required></div><div class="field"><label>E-mail</label><input id="crmEmail" type="email"></div><div class="field"><label>Produto / pedido *</label><input id="crmProduct" required maxlength="160"></div><div class="field"><label>Quantidade</label><input id="crmQty" maxlength="60" placeholder="Ex.: 10 unidades"></div><div class="field"><label>Estado do atendimento</label><select id="crmStatus"><option>Novo</option><option>Contactado</option><option>Qualificado</option><option>Fechado</option><option>Perdido</option></select></div><div class="field"><label>Fase do pedido (visível ao cliente)</label><select id="crmStage"><option>Pedido recebido</option><option>Cotação enviada</option><option>Confirmado</option><option>Em trânsito</option><option>Desalfandegamento</option><option>Pronto para levantar</option><option>Entregue</option><option>Cancelado</option></select></div><div class="field"><label>Nota para o cliente (visível, máx. 300)</label><input id="crmPublic" maxlength="300" placeholder="Ex.: Chegada prevista na próxima semana"></div><div class="field"><label>Notas de pré-atendimento</label><textarea id="crmNotes" placeholder="Necessidade, orçamento, urgência, próximos passos..."></textarea></div><div class="modal-actions"><button type="button" class="small-btn" onclick="closeLeadModal()">Cancelar</button><button class="btn" type="submit">Guardar cliente</button></div></form></div></div>
 <div class="dock" id="dock" role="group" aria-label="Preferências"><button type="button" class="dock-toggle" id="dockToggle" aria-label="Mostrar preferências" aria-expanded="false">⚙</button><button type="button" id="langBtn" aria-label="Mudar idioma">EN</button><button type="button" id="themeBtn" aria-label="Alternar modo claro/escuro">☀</button><button type="button" id="fxBtn" aria-label="Ligar ou desligar efeitos 3D">3D</button></div>
+<dialog class="pdlg" id="helpDlg" aria-labelledby="helpTitle"><button type="button" class="x" aria-label="Fechar">✕</button><div id="helpBody"></div></dialog>
 <dialog class="pdlg" id="pDlg"><button type="button" class="x" aria-label="Fechar">✕</button><div id="pBody"></div></dialog>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
@@ -118,6 +120,7 @@
 <script src="js/app.js?v=7"></script>
 <script src="js/content.js?v=7"></script>
 <script src="js/catalog.js?v=7"></script>
+<script src="js/guide.js?v=7"></script>
 <script src="js/i18n.js?v=7"></script>
 <script src="js/fx.js?v=7"></script>
 </body>

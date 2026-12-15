@@ -28,7 +28,7 @@ const D={
 'Pedido registado. O seu código é ':'Request registered. Your code is ','. Guarde-o: com os últimos 4 dígitos do seu telefone, permite acompanhar o pedido.':'. Keep it: with the last 4 digits of your phone, it lets you track the order.',
 'Não foi possível consultar agora. Tente novamente em instantes.':'We could not check right now. Please try again shortly.','Não encontrámos nenhum pedido com esses dados. Confirme o código e os 4 últimos dígitos do telefone.':'We found no order with those details. Check the code and the last 4 digits of the phone.',
 'Pedido de ':'Order of ',' · actualizado a ':' · updated on ','Este pedido foi cancelado. Contacte-nos para mais informação.':'This order was cancelled. Contact us for more information.',
-'Acompanhar':'Track','Cotação':'Quote','Área da equipa':'Team area','Mostrar preferências':'Show preferences',
+'Acompanhar':'Track','Escolher':'Choose','Pedir':'Request','Passos do pedido':'Request steps','Ajude-me a escolher':'Help me choose','Fechar':'Close','Cotação':'Quote','Área da equipa':'Team area','Mostrar preferências':'Show preferences',
 'Pedido recebido!':'Request received!','Guarde este código. Com ele e os 4 últimos dígitos do seu telefone, acompanha o pedido aqui no site.':'Keep this code. With it and the last 4 digits of your phone, you can track the order here on the site.',
 'Copiar':'Copy','Copiado ✓':'Copied ✓','Enviar para o meu WhatsApp':'Send to my WhatsApp','Ver o estado do pedido':'See order status','O que acontece a seguir':'What happens next',
 'A nossa equipa analisa o seu pedido.':'Our team reviews your request.','Recebe a cotação com preço, prazo e condições pelo canal que escolheu.':'You get the quote with price, lead time and terms through the channel you chose.',
@@ -41,7 +41,7 @@ const get=(k,d)=>{try{return localStorage.getItem(k)}catch(e){return d}},put=(k,
 let lang=get('lang')==='en'?'en':'pt';
 window.glosilyT=s=>(lang==='en'&&D[s])||s;
 document.querySelectorAll('select option').forEach(o=>{if(!o.hasAttribute('value'))o.value=o.textContent.trim()});
-const SC='header,main,footer,.dock,.skip',DYN='#catalog,#filters,#faqList,#quotes,#estimate,#trackResult,#pBody,#facts,#contactList,#footContact,#confirmCode,#responseNote';
+const SC='header,main,footer,.dock,.skip,.guide',DYN='#catalog,#filters,#faqList,#quotes,#estimate,#trackResult,#pBody,#facts,#contactList,#footContact,#confirmCode,#responseNote,#helpBody';
 const orig=new WeakMap(),T=document.title,M=document.querySelector('meta[name=description]'),MD=M&&M.content;
 function walk(){
   document.querySelectorAll(SC).forEach(root=>{
