@@ -9,8 +9,8 @@ if(guide&&'IntersectionObserver' in window){
   const obs=new IntersectionObserver(es=>{es.forEach(e=>seen[e.target.id]=e.isIntersecting?e.intersectionRatio:0);
     const best=Object.keys(seen).sort((a,b)=>seen[b]-seen[a])[0];if(best&&seen[best]>0)set(map[best])},{threshold:[0,.25,.5,.75],rootMargin:'-110px 0px -30% 0px'});
   Object.keys(map).forEach(id=>{const el=$(id);if(el)obs.observe(el)});
-  if(hero)new IntersectionObserver(e=>guide.classList.toggle('show',!e[0].isIntersecting),{rootMargin:'-64px 0px 0px 0px'}).observe(hero);
-  else guide.classList.add('show');
+  const tog=()=>guide.classList.toggle('show',!hero||scrollY>hero.offsetHeight*.6);
+  addEventListener('scroll',tog,{passive:true});tog();
 }
 // --- Assistente: 3 perguntas e uma sugestão com o formulário preenchido
 const dlg=$('helpDlg'),body=$('helpBody'),open=$('helpBtn');

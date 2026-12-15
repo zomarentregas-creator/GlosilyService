@@ -53,8 +53,7 @@ window.GLOSILY_CONTENT={
     {name:'Electrodomésticos',img:U('photo-1570222094114-d054a817e56b'),credit:['Daniel Norris','danielnorris'],en:{name:'Home appliances'}},
     {name:'Ferramentas',img:U('photo-1738918935719-398c6cc3c51a'),credit:['Frantisek Duris','modry_dinosaurus'],en:{name:'Tools'}},
     {name:'Vestuário',img:U('photo-1540221652346-e5dd6b50f3e7'),credit:['Fujiphilm','fujiphilm'],en:{name:'Clothing'}},
-    {name:'Peças',img:U('photo-1556448851-9359658faa54'),credit:['Richard Biros','richardbiros'],en:{name:'Parts'}},
-    {name:'Acessórios',img:'img/mochila-we-power-aberta.jpg',en:{name:'Accessories'}}
+    {name:'Peças',img:U('photo-1556448851-9359658faa54'),credit:['Richard Biros','richardbiros'],en:{name:'Parts'}}
   ],
   shipImg:{src:U('photo-1678182451047-196f22a4143e',900),credit:['Ali Mkumbwa','mkumbwajr']},
   testimonials:[],
