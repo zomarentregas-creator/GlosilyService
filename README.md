@@ -36,6 +36,11 @@ O projecto Supabase **GlosilyService** já está criado (região `eu-west-1`), c
 ### 2. Definir os contactos da empresa
 Entre na gestão → Configurações → preencha o WhatsApp (com indicativo, ex.: `258841234567`) e o e-mail.
 
+O link para entrar na gestão está no rodapé do site ("Área da equipa").
+
+### 3. Dados do negócio
+Em `js/content.js`, preencha `business` (cidade, zona de entrega, horário, prazo típico, pagamento, entrega, alfândega, devoluções, tempo de resposta) e as respostas das perguntas frequentes. O que ficar vazio não aparece no site.
+
 ### Recriar noutro projecto Supabase
 Execute por ordem os ficheiros de `supabase/migrations/` e actualize `js/config.js` com o URL e a chave *anon public* (Project Settings → API). Nunca use a `service_role` no site.
 
@@ -67,6 +72,8 @@ Abra http://localhost:8000. Usa o projecto Supabase configurado em `js/config.js
 ## Antes de lançar: lista de verificação
 
 - [x] Projecto Supabase criado, migração aplicada e `config.js` preenchido
+- [x] Migrações de acompanhamento de pedidos e de estatísticas aplicadas no Supabase (15 dez. 2026)
+- [ ] Dados do negócio preenchidos em `js/content.js` (`business` e respostas das perguntas frequentes)
 - [ ] Conta da equipa criada e registo público desligado
 - [ ] WhatsApp e e-mail da empresa definidos
 - [ ] Enviar um pedido de teste pelo site e confirmar que aparece na gestão

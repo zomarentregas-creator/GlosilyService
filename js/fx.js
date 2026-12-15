@@ -9,13 +9,14 @@ if(matchMedia('(pointer:fine)').matches&&!rm){
   document.addEventListener('pointerout',e=>{const el=e.target.closest&&e.target.closest(K);if(el&&!el.contains(e.relatedTarget))set(el,0,0)});
 }
 const cv=document.getElementById('gl');
-let off=false;try{off=localStorage.getItem('fx3d')==='off'}catch(e){}
+let off=false;try{const v=localStorage.getItem('fx3d');off=v==='off'||(v!=='on'&&matchMedia('(max-width:760px)').matches)}catch(e){}
 if(!cv)return;if(off){cv.remove();return}
 const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.onload=start;sc.onerror=()=>cv.remove();document.head.appendChild(sc);
 function start(){
 const low=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.connection&&navigator.connection.saveData);
 let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!low,alpha:true})}catch(e){cv.remove();return}
 R.setPixelRatio(low?1:Math.min(devicePixelRatio,2));
+cv.parentElement.classList.add('has3d');
 const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(34,1,.1,60);
 S.add(new THREE.HemisphereLight(0xe3edff,0x040d24,1));
 const key=new THREE.DirectionalLight(0xffffff,1.3);key.position.set(3,5,6);S.add(key);

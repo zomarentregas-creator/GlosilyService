@@ -121,3 +121,59 @@ header,.hero{--mist:#e3edff;--dim:#93aad2;--g:#ffffff1a}
 .product-art .mini-bag:before{border-color:#a9cfff}
 .product-art .mini-bag:after{background:#0b1d46aa}
 .product-bottom{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+/* Melhorias da avaliação (dez. 2026) */
+/* Restos do tema verde passam a azul: botões fora do conteúdo (janelas), subtítulos, área da equipa */
+:root{--green:#2262d8;--lime:#6db3ff}
+.btn{background:linear-gradient(135deg,#3d86ff,#2262d8);color:#fff;box-shadow:0 8px 24px #2f78f033}
+.btn.outline{background:transparent;box-shadow:none}
+.eyebrow{color:var(--sky);text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:500}
+.success{background:#2f78f01f;color:var(--mist);border:1px solid #6db3ff40}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
+.sidebar{background:#071638}.sidebar .brand span,.brand span{color:var(--sky)}
+.admin{background:#040d24}.modal{background:#040d24c9}.toast{background:#071638}
+/* Títulos não ficam tapados pelo cabeçalho fixo ao saltar de secção */
+section[id]{scroll-margin-top:72px}
+/* Cabeçalho: textos curtos no telemóvel, "Acompanhar" sempre visível */
+.navright .sm{display:none}
+@media(max-width:520px){
+  .navright{gap:8px}.navright .pill{display:inline-flex;padding:7px 11px}.navright .lg{display:none}.navright .sm{display:inline}
+  header .btn{padding:8px 12px;font-size:12.5px}header .brand{font-size:15px}
+}
+@media(max-width:380px){header .brand:before{display:none}}
+/* Imagem da mochila quando o 3D não carrega ou está desligado */
+.hero-art{position:absolute;z-index:1;right:max(24px,calc((100% - 1080px)/2));top:50%;width:340px;height:340px;margin-top:-170px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#2f78f055,transparent 70%);border:1px solid #6db3ff33;box-shadow:0 0 0 40px #6db3ff0a,0 0 0 80px #6db3ff06;display:grid;place-items:center;pointer-events:none}
+.hero-bag{width:150px;height:190px;border-radius:40px 40px 28px 28px;background:linear-gradient(160deg,#4a93ff,#1b52c4);position:relative;transform:rotate(-8deg);box-shadow:0 30px 60px #000a;animation:bob 5s ease-in-out infinite}
+.hero-bag:before{content:"";position:absolute;width:70px;height:60px;border:10px solid #a9cfff;border-bottom:0;border-radius:40px 40px 0 0;top:-44px;left:30px}
+.hero-bag:after{content:"GLOSILY";position:absolute;left:22px;right:22px;bottom:26px;height:64px;border-radius:14px;background:#0b1d46aa;color:#fff;font:600 11px Sora,sans-serif;letter-spacing:.2em;display:grid;place-items:center}
+.hero.has3d .hero-art{display:none}
+@media(max-width:1000px){.hero-art{width:260px;height:260px;margin-top:-130px}.hero-bag{width:115px;height:146px}.hero-bag:before{width:54px;height:46px;border-width:8px;left:22px;top:-36px}.hero-bag:after{height:48px;bottom:20px;left:16px;right:16px;font-size:9px}}
+@media(max-width:760px){.hero:not(.has3d){min-height:auto;flex-direction:column;align-items:stretch}.hero:not(.has3d) .hero-art{position:relative;right:auto;top:auto;margin:40px auto 0;width:220px;height:220px}}
+/* "Como funciona e quanto custa" */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:32px}.facts[hidden]{display:none}
+.fact{background:#ffffff0a;border:1px solid var(--g);border-radius:16px;padding:20px}
+.fact b{display:block;font:500 14px Sora,Inter,sans-serif;color:var(--sky);margin-bottom:6px}.fact p{margin:0;color:var(--mist);font-size:13.5px;line-height:1.6}
+/* Contactos junto ao formulário e no rodapé */
+.contact-list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}.contact-list[hidden]{display:none}
+.contact-list li{display:flex;gap:12px;align-items:baseline;font-size:14px;color:var(--mist)}.contact-list span{color:var(--dim);min-width:120px;font-size:12.5px}
+.contact-list a,.foot-contact a{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
+.foot{align-items:center}.foot-contact:empty{display:none}
+.linkbtn{background:none;border:0;color:var(--dim);font:inherit;text-decoration:underline;text-underline-offset:3px;padding:0;cursor:pointer}.linkbtn:hover{color:var(--mist)}
+/* Ecrã de confirmação depois de enviar o pedido */
+.lead-form.done>:not(.confirm){display:none!important}
+.confirm{display:grid;gap:14px}.confirm[hidden]{display:none}.confirm:focus{outline:none}
+.confirm-ok{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:22px}
+.confirm h3{margin:0;font-size:22px}.confirm h4{margin:8px 0 0;font:500 15px Sora,Inter,sans-serif}
+.confirm p{color:var(--dim);margin:0;line-height:1.6;font-size:13.5px}
+.code-box{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 18px;border:1px dashed #6db3ff80;border-radius:14px;background:#2f78f01a}
+.code-box strong{font:600 clamp(22px,4vw,28px) Sora,ui-monospace,monospace;letter-spacing:.08em;color:var(--mist)}
+.confirm-actions{display:flex;gap:10px;flex-wrap:wrap}
+.lead-form .btn.outline{color:var(--mist);border-color:#6db3ff66}
+.next{margin:0;padding-left:20px;color:var(--dim);line-height:1.7;font-size:13.5px}
+.confirm>.small-btn{justify-self:start}
+/* Botões EN / ☀ / 3D recolhidos no telemóvel; escondidos enquanto se escreve */
+.dock .dock-toggle{display:none}
+@media(max-width:760px){.dock{left:12px;bottom:12px}.dock:not(.open) button:not(.dock-toggle){display:none}.dock .dock-toggle{display:block}
+  body.typing .dock,body.typing .wa-float{opacity:0;pointer-events:none}}
+.dock,.wa-float{transition:opacity .2s}
+/* Modo claro para os blocos novos */
+[data-theme=light] :is(.fact,.code-box){background:#fff;box-shadow:0 8px 30px #0c1c4010}
