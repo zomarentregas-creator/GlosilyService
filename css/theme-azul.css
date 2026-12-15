@@ -121,3 +121,114 @@ header,.hero{--mist:#e3edff;--dim:#93aad2;--g:#ffffff1a}
 .product-art .mini-bag:before{border-color:#a9cfff}
 .product-art .mini-bag:after{background:#0b1d46aa}
 .product-bottom{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+/* Melhorias da avaliação (dez. 2026) */
+/* Restos do tema verde passam a azul: botões fora do conteúdo (janelas), subtítulos, área da equipa */
+:root{--green:#2262d8;--lime:#6db3ff}
+.btn{background:linear-gradient(135deg,#3d86ff,#2262d8);color:#fff;box-shadow:0 8px 24px #2f78f033}
+.btn.outline{background:transparent;box-shadow:none}
+.eyebrow{color:var(--sky);text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:500}
+.success{background:#2f78f01f;color:var(--mist);border:1px solid #6db3ff40}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
+.sidebar{background:#071638}.sidebar .brand span,.brand span{color:var(--sky)}
+.admin{background:#040d24}.modal{background:#040d24c9}.toast{background:#071638}
+/* Títulos não ficam tapados pelo cabeçalho fixo ao saltar de secção */
+section[id]{scroll-margin-top:72px}
+/* Cabeçalho: textos curtos no telemóvel, "Acompanhar" sempre visível */
+.navright .sm{display:none}
+@media(max-width:520px){
+  .navright{gap:8px}.navright .pill{display:inline-flex;padding:7px 11px}.navright .lg{display:none}.navright .sm{display:inline}
+  header .btn{padding:8px 12px;font-size:12.5px}header .brand{font-size:15px}
+}
+@media(max-width:380px){header .brand:before{display:none}}
+/* Imagem da mochila quando o 3D não carrega ou está desligado */
+.hero-art{position:absolute;z-index:1;right:max(24px,calc((100% - 1080px)/2));top:50%;width:340px;height:340px;margin-top:-170px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#2f78f055,transparent 70%);border:1px solid #6db3ff33;box-shadow:0 0 0 40px #6db3ff0a,0 0 0 80px #6db3ff06;display:grid;place-items:center;pointer-events:none}
+.hero-bag{width:150px;height:190px;border-radius:40px 40px 28px 28px;background:linear-gradient(160deg,#4a93ff,#1b52c4);position:relative;transform:rotate(-8deg);box-shadow:0 30px 60px #000a;animation:bob 5s ease-in-out infinite}
+.hero-bag:before{content:"";position:absolute;width:70px;height:60px;border:10px solid #a9cfff;border-bottom:0;border-radius:40px 40px 0 0;top:-44px;left:30px}
+.hero-bag:after{content:"GLOSILY";position:absolute;left:22px;right:22px;bottom:26px;height:64px;border-radius:14px;background:#0b1d46aa;color:#fff;font:600 11px Sora,sans-serif;letter-spacing:.2em;display:grid;place-items:center}
+.hero.has3d .hero-art{display:none}
+@media(max-width:1000px){.hero-art{width:260px;height:260px;margin-top:-130px}.hero-bag{width:115px;height:146px}.hero-bag:before{width:54px;height:46px;border-width:8px;left:22px;top:-36px}.hero-bag:after{height:48px;bottom:20px;left:16px;right:16px;font-size:9px}}
+@media(max-width:760px){.hero:not(.has3d){min-height:auto;flex-direction:column;align-items:stretch}.hero:not(.has3d) .hero-art{position:relative;right:auto;top:auto;margin:40px auto 0;width:220px;height:220px}}
+/* "Como funciona e quanto custa" */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:32px}.facts[hidden]{display:none}
+.fact{background:#ffffff0a;border:1px solid var(--g);border-radius:16px;padding:20px}
+.fact b{display:block;font:500 14px Sora,Inter,sans-serif;color:var(--sky);margin-bottom:6px}.fact p{margin:0;color:var(--mist);font-size:13.5px;line-height:1.6}
+/* Contactos junto ao formulário e no rodapé */
+.contact-list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}.contact-list[hidden]{display:none}
+.contact-list li{display:flex;gap:12px;align-items:baseline;font-size:14px;color:var(--mist)}.contact-list span{color:var(--dim);min-width:120px;font-size:12.5px}
+.contact-list a,.foot-contact a{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
+.foot{align-items:center}.foot-contact:empty{display:none}
+.linkbtn{background:none;border:0;color:var(--dim);font:inherit;text-decoration:underline;text-underline-offset:3px;padding:0;cursor:pointer}.linkbtn:hover{color:var(--mist)}
+/* Ecrã de confirmação depois de enviar o pedido */
+.lead-form.done>:not(.confirm){display:none!important}
+.confirm{display:grid;gap:14px}.confirm[hidden]{display:none}.confirm:focus{outline:none}
+.confirm-ok{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:22px}
+.confirm h3{margin:0;font-size:22px}.confirm h4{margin:8px 0 0;font:500 15px Sora,Inter,sans-serif}
+.confirm p{color:var(--dim);margin:0;line-height:1.6;font-size:13.5px}
+.code-box{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 18px;border:1px dashed #6db3ff80;border-radius:14px;background:#2f78f01a}
+.code-box strong{font:600 clamp(22px,4vw,28px) Sora,ui-monospace,monospace;letter-spacing:.08em;color:var(--mist)}
+.confirm-actions{display:flex;gap:10px;flex-wrap:wrap}
+.lead-form .btn.outline{color:var(--mist);border-color:#6db3ff66}
+.next{margin:0;padding-left:20px;color:var(--dim);line-height:1.7;font-size:13.5px}
+.confirm>.small-btn{justify-self:start}
+/* Botões EN / ☀ / 3D recolhidos no telemóvel; escondidos enquanto se escreve */
+.dock .dock-toggle{display:none}
+@media(max-width:760px){.dock{left:12px;bottom:12px}.dock:not(.open) button:not(.dock-toggle){display:none}.dock .dock-toggle{display:block}
+  body.typing .dock,body.typing .wa-float{opacity:0;pointer-events:none}}
+.dock,.wa-float{transition:opacity .2s}
+/* Modo claro para os blocos novos */
+[data-theme=light] :is(.fact,.code-box){background:#fff;box-shadow:0 8px 30px #0c1c4010}
+/* Guia de 3 passos, fixo por baixo do cabeçalho depois do topo */
+.guide{position:fixed;top:64px;left:0;right:0;z-index:9;display:flex;justify-content:center;gap:6px;padding:6px 12px;background:#040d24d9;border-bottom:1px solid var(--g);backdrop-filter:blur(12px);transform:translateY(-110%);opacity:0;transition:transform .3s,opacity .3s;pointer-events:none}
+.guide.show{transform:none;opacity:1;pointer-events:auto}
+.guide a{display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:30px;color:#93aad2;font-size:12.5px;font-weight:500}
+.guide a i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:1px solid #ffffff40;font-size:11px}
+.guide a.done{color:#e3edff}.guide a.done i{background:#2f78f0;border-color:#2f78f0;color:#fff}
+.guide a.now{background:#2f78f033;color:#fff}.guide a.now i{background:#6db3ff;border-color:#fff;color:#040d24}
+section[id]{scroll-margin-top:112px}
+@media(max-width:520px){.guide{gap:2px;padding:5px 6px}.guide a{padding:5px 9px;font-size:12px;gap:6px}}
+/* Assistente "Ajude-me a escolher" */
+.head-side{display:grid;gap:14px;justify-items:start;max-width:420px}
+.help-btn{font-size:13px}
+.help-step{font-size:12px;color:var(--sky)!important;margin:0 0 4px}
+.help-opts{display:grid;gap:8px;margin:16px 0}.help-opts .chip{text-align:left;padding:12px 16px;border-radius:12px}
+#helpDlg .confirm-actions{margin-top:16px}
+[data-theme=light] .pdlg .chip{background:#fff;color:#0c1c40;border-color:#0c1c4033}
+/* Importação da China por encomenda (dez. 2026) */
+.hero .kicker{display:inline-block;color:var(--sky)!important;font-size:12.5px!important;letter-spacing:.04em;border:1px solid #6db3ff40;border-radius:30px;padding:6px 14px;margin:0 0 18px!important;background:#2f78f014}
+/* Fotografias dos produtos e etiquetas */
+.product-art.photo{background:#fff}.product-art.photo img{object-fit:contain;padding:8px}
+.stock{position:absolute;left:12px;top:12px;z-index:2;background:#16a34a;color:#fff;font:600 11.5px Inter,sans-serif;padding:5px 10px;border-radius:30px;box-shadow:0 4px 14px #0004}
+.stock.order{background:#071638cc;color:#e3edff;border:1px solid #6db3ff55}
+.dlg-head .stock{position:static;display:inline-block;margin-bottom:8px}
+.chip-sep{align-self:center;color:var(--dim);font-size:12px;margin:0 4px 0 12px}
+.chip.occ{border-style:dashed}
+.empty-cat{color:var(--dim);grid-column:1/-1}
+/* Galeria na janela de detalhes */
+.gal{margin:-8px 0 16px}.gal>img{width:100%;height:260px;object-fit:contain;background:#fff;border-radius:16px}
+.thumbs{display:flex;gap:8px;margin-top:8px}.thumbs button{width:56px;height:56px;padding:0;border:2px solid transparent;border-radius:10px;background:#fff;cursor:pointer;overflow:hidden}
+.thumbs button.on{border-color:var(--sky)}.thumbs img{width:100%;height:100%;object-fit:contain}
+.pdlg{max-height:90vh;overflow:auto}.pdlg .cols span{color:var(--dim);font-size:13px;align-self:center}
+/* Categorias por encomenda */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cat{position:relative;height:170px;border-radius:18px;overflow:hidden;border:1px solid var(--g);padding:0;cursor:pointer;background:#0b1d46;color:#fff;text-align:left}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cat:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#040d24e6)}
+.cat span{position:absolute;left:16px;bottom:14px;z-index:1;font:500 17px Sora,Inter,sans-serif}
+.cat:hover img{transform:scale(1.06)}.cat:focus-visible{outline:2px solid var(--sky)}
+.cat.more{background:linear-gradient(160deg,#3d86ff,#1b52c4)}.cat.more:after{display:none}.cat.more span{top:50%;bottom:auto;transform:translateY(-50%)}.cat.more small{display:block;font:400 12.5px Inter,sans-serif;opacity:.85;margin-top:4px}
+.credit{color:var(--dim);font-size:11px;margin:12px 0 0}.credit a{color:inherit;text-decoration:underline}
+@media(max-width:760px){.cats{grid-template-columns:1fr 1fr}.cat{height:130px}}
+/* Porquê nós */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin-top:48px}
+.why-img img{width:100%;height:300px;object-fit:cover;border-radius:20px;display:block;background:#0b1d46}
+.why-list{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.why-list li{padding-left:36px;position:relative}.why-list li:before{content:"✓";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px}
+.why-list b{display:block;font:500 16px Sora,Inter,sans-serif;color:var(--mist)}.why-list span{color:var(--dim);font-size:13.5px;line-height:1.6}
+@media(max-width:760px){.why{grid-template-columns:1fr}.why-img img{height:200px}}
+/* Animação no ecrã de confirmação: a encomenda a partir */
+.route{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--dim)}
+.route i{flex:1;height:2px;background:repeating-linear-gradient(90deg,#6db3ff80 0 6px,transparent 6px 12px);position:relative}
+.route b{position:absolute;top:-11px;left:0;color:var(--sky);font-size:18px;animation:fly 2.4s cubic-bezier(.5,0,.3,1) .2s both}
+@keyframes fly{from{left:0;opacity:0}15%{opacity:1}to{left:calc(100% - 18px);opacity:1}}
+.help-img{width:100%;height:180px;object-fit:contain;background:#fff;border-radius:14px;margin:4px 0 12px}
+[data-theme=light] :is(.cat){border-color:#0c1c4022}

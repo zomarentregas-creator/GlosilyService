@@ -34,10 +34,13 @@ function selectProduct(p){
 }
 
 async function loadPublicSettings(){
-  if(!db)return;
-  const {data}=await db.from('settings').select('whatsapp,email').eq('id',true).maybeSingle();
-  if(!data)return;
-  settings={whatsapp:data.whatsapp||'',email:data.email||''};
+  let data=null;
+  if(db){try{({data}=await db.from('settings').select('whatsapp,email').eq('id',true).maybeSingle())}catch(e){}}
+  const B=(window.GLOSILY_CONTENT||{}).business||{};
+  settings={whatsapp:(data&&data.whatsapp)||B.whatsapp||'',email:(data&&data.email)||B.email||''};
+  if(!settings.whatsapp&&!settings.email)return;
+  window.GLOSILY_SETTINGS=settings;
+  document.dispatchEvent(new Event('glosily:settings'));
   if(settings.whatsapp){
     const a=$('waFloat');
     a.href=`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent('Olá! Gostaria de pedir uma cotação.')}`;
@@ -49,6 +52,42 @@ async function loadPublicSettings(){
 const CODE_ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function newCode(){const a=new Uint8Array(6);crypto.getRandomValues(a);return 'GLS-'+[...a].map(n=>CODE_ALPHA[n%32]).join('')}
 let lastSubmit=0;
+// Telefone: aceita números de Moçambique (84 123 4567, +258 84 123 4567, 21 123 456) ou internacionais começados por +.
+function normPhone(v){
+  const d=String(v||'').replace(/\D/g,'');
+  if(/^8[2-7]\d{7}$/.test(d)||/^2[1-9]\d{6}$/.test(d))return '+258'+d;
+  if(/^258(8[2-7]\d{7}|2[1-9]\d{6})$/.test(d))return '+'+d;
+  if(/^\s*(\+|00)/.test(v)&&d.length>=8&&d.length<=15)return '+'+d.replace(/^00/,'');
+  return null;
+}
+const siteUrl=()=>location.origin+location.pathname;
+function showConfirm(code){
+  const f=$('leadForm'),box=$('confirmBox');
+  $('confirmCode').textContent=code;
+  const link=`${siteUrl()}?pedido=${encodeURIComponent(code)}#acompanhar`;
+  $('waSelf').href=`https://wa.me/?text=${encodeURIComponent(T('O meu pedido GlosilyService: ')+code+T('. Para acompanhar: ')+link)}`;
+  $('trackLink').href=`?pedido=${encodeURIComponent(code)}#acompanhar`;
+  const rt=(window.GLOSILY_CONTENT||{}).business||{},en=document.documentElement.lang==='en';
+  const resp=(en&&rt.en&&rt.en.responseTime)||rt.responseTime;
+  $('responseNote').hidden=!resp;if(resp)$('responseNote').textContent=(en?'We usually reply within ':'Respondemos normalmente em ')+resp+'.';
+  box.hidden=false;f.classList.add('done');
+  f.scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(()=>box.focus({preventScroll:true}),400);
+}
+$('copyCode').addEventListener('click',async()=>{
+  const c=$('confirmCode').textContent,b=$('copyCode');
+  try{await navigator.clipboard.writeText(c)}catch(e){const r=document.createRange();r.selectNodeContents($('confirmCode'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')}catch(_){}}
+  b.textContent=T('Copiado ✓');track('copy_code');setTimeout(()=>b.textContent=T('Copiar'),2500);
+});
+$('trackLink').addEventListener('click',e=>{
+  e.preventDefault();$('trackCode').value=$('confirmCode').textContent;
+  $('acompanhar').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('trackPhone').focus({preventScroll:true}),500);
+});
+$('newRequest').addEventListener('click',()=>{
+  $('leadForm').classList.remove('done');$('confirmBox').hidden=true;$('name').focus();
+});
+// Link directo de acompanhamento: ?pedido=GLS-XXXXXX
+try{const q=new URLSearchParams(location.search).get('pedido');if(q&&/^GLS-[A-Z0-9]{6}$/i.test(q)){$('trackCode').value=q.toUpperCase();addEventListener('load',()=>{$('acompanhar').scrollIntoView();$('trackPhone').focus({preventScroll:true})})}}catch(e){}
 // Acompanhamento de pedido (código + 4 últimos dígitos do telefone)
 const STAGES=['Pedido recebido','Cotação enviada','Confirmado','Em trânsito','Desalfandegamento','Pronto para levantar','Entregue'];
 let lastTrack=0;
@@ -76,11 +115,13 @@ $('leadForm').addEventListener('submit',async e=>{
   if($('website').value)return;                       // honeypot: bots preenchem este campo
   if(notConfigured())return;
   if(Date.now()-lastSubmit<15000){showError($('errorMsg'),T('Aguarde alguns segundos antes de enviar novamente.'));return}
+  const phone=normPhone($('phone').value);
+  if(!phone){showError($('errorMsg'),T('Confirme o número de telefone. Exemplo: 84 123 4567 ou +258 84 123 4567.'));$('phone').focus();return}
   const btn=$('submitBtn');
   btn.disabled=true;
   const row={
     name:$('name').value.trim(),
-    phone:$('phone').value.trim(),
+    phone,
     email:$('email').value.trim()||null,
     product:$('product').value,
     quantity:$('quantity').value,
@@ -92,15 +133,15 @@ $('leadForm').addEventListener('submit',async e=>{
   if(error&&error.code==='23505'){code=newCode();({error}=await db.from('leads').insert({...row,track_code:code}))}
   if(error&&/track_code|column/i.test(error.message||'')){code=null;({error}=await db.from('leads').insert(row))}   // base ainda sem a migração de acompanhamento
   btn.disabled=false;
-  if(error){showError($('errorMsg'),T('Não foi possível enviar o pedido. Tente novamente ou contacte-nos por WhatsApp.'));return}
+  if(error){showError($('errorMsg'),error.code==='P0001'?T('Já recebemos vários pedidos deste número na última hora. Tente mais tarde ou fale connosco pelo WhatsApp.'):T('Não foi possível enviar o pedido. Tente novamente ou contacte-nos por WhatsApp.'));return}
   lastSubmit=Date.now();
   $('leadForm').reset();
-  const ok=$('successMsg');
-  ok.textContent=code?T('Pedido registado. O seu código é ')+code+T('. Guarde-o: com os últimos 4 dígitos do seu telefone, permite acompanhar o pedido.'):T('Pedido registado. A nossa equipa poderá dar seguimento pelo canal escolhido.');
   track('quote_submitted');
+  if(code){$('trackCode').value=code;showConfirm(code);return}
+  const ok=$('successMsg');
+  ok.textContent=T('Pedido registado. A nossa equipa poderá dar seguimento pelo canal escolhido.');
   ok.style.display='block';
-  if(code)$('trackCode').value=code;
-  setTimeout(()=>ok.style.display='none',code?45000:6000);
+  setTimeout(()=>ok.style.display='none',8000);
 });
 
 // ---------------------------------------------------------------------------
@@ -113,15 +154,27 @@ async function isStaff(){
   return !!data;
 }
 
+let lastFocus=null;
+function openModal(id){lastFocus=document.activeElement;$(id).classList.add('show');const f=$(id).querySelector('input:not([type=hidden]),select,textarea');if(f)setTimeout(()=>f.focus(),30)}
+function closeModal(id){$(id).classList.remove('show');if(lastFocus&&lastFocus.focus)lastFocus.focus();lastFocus=null}
+document.addEventListener('keydown',e=>{
+  const m=document.querySelector('.modal.show');if(!m)return;
+  if(e.key==='Escape'){e.preventDefault();m.id==='loginModal'?closeLogin():closeLeadModal();return}
+  if(e.key!=='Tab')return;
+  const f=[...m.querySelectorAll('button,input,select,textarea,a[href]')].filter(x=>!x.disabled&&x.type!=='hidden'&&x.offsetParent);
+  if(!f.length)return;const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+});
+
 async function openAdmin(){
   if(notConfigured())return;
   const {data:{session}}=await db.auth.getSession();
   if(session&&await isStaff()){enterAdmin();return}
   if(session)await db.auth.signOut();
   showError($('loginError'),'');
-  $('loginModal').classList.add('show');
+  openModal('loginModal');
 }
-function closeLogin(){$('loginModal').classList.remove('show')}
+function closeLogin(){closeModal('loginModal')}
 
 $('loginForm').addEventListener('submit',async e=>{
   e.preventDefault();
@@ -190,9 +243,9 @@ function openLeadModal(){
   $('crmForm').reset();
   $('editId').value='';
   $('modalTitle').textContent='Novo cliente';
-  $('leadModal').classList.add('show');
+  openModal('leadModal');
 }
-function closeLeadModal(){$('leadModal').classList.remove('show')}
+function closeLeadModal(){closeModal('leadModal')}
 
 function editLead(id){
   const x=leads.find(l=>l.id===id);
@@ -208,7 +261,7 @@ function editLead(id){
   $('crmStage').value=x.stage||'Pedido recebido';
   $('crmPublic').value=x.public_note||'';
   $('modalTitle').textContent='Editar cliente';
-  $('leadModal').classList.add('show');
+  openModal('leadModal');
 }
 
 $('crmForm').addEventListener('submit',async e=>{
@@ -245,7 +298,10 @@ async function deleteLead(id){
 async function routeLead(id){
   const x=leads.find(l=>l.id===id);
   if(!x)return;
-  const msg=`Olá ${x.name}, recebemos o seu pedido de ${x.product}${x.quantity?' ('+x.quantity+')':''}. Gostaríamos de dar seguimento ao seu atendimento.`;
+  const link=x.track_code?`${siteUrl()}?pedido=${x.track_code}#acompanhar`:'';
+  const stage=x.stage&&x.stage!=='Pedido recebido'?` O seu pedido está na fase "${x.stage}".`:'';
+  const note=x.public_note?` ${x.public_note}`:'';
+  const msg=`Olá ${x.name}, recebemos o seu pedido de ${x.product}${x.quantity?' ('+x.quantity+')':''}.${stage}${note}`+(x.track_code?` Pode acompanhá-lo com o código ${x.track_code} e os 4 últimos dígitos do seu telefone: ${link}`:' Gostaríamos de dar seguimento ao seu atendimento.');
   const prefersEmail=x.channel==='E-mail'&&x.email;
   const digits=x.phone.replace(/\D/g,'');
   if(prefersEmail){
@@ -284,8 +340,14 @@ async function loadEventStats(){
   const el=$('overviewText');if(!db)return;
   const {data,error}=await db.from('events').select('name').gte('created_at',new Date(Date.now()-30*864e5).toISOString()).limit(20000);
   if(error||!data)return;
-  const c=n=>data.filter(e=>e.name===n).length,v=c('pageview'),q=c('quote_submitted');
-  el.insertAdjacentHTML('beforeend',`<h3 style="margin:24px 0 0">Visitas e acções (últimos 30 dias)</h3><div class="stats" style="margin-top:12px"><div class="stat"><span>Visitas</span><strong>${v}</strong></div><div class="stat"><span>Pedidos enviados</span><strong>${q}</strong></div><div class="stat"><span>Conversão</span><strong>${v?(q/v*100).toFixed(1):0}%</strong></div><div class="stat"><span>Cliques WhatsApp</span><strong>${c('wa_click')}</strong></div></div><p style="font-size:12px;color:#68736f">Consultas de pedido: ${c('track_used')} · Detalhes de produto: ${c('product_view')}. Sem cookies nem dados pessoais; respeita Do Not Track.</p>`);
+  const c=n=>data.filter(e=>e.name===n).length,v=c('pageview'),q=c('quote_submitted'),fs=c('form_start');
+  el.insertAdjacentHTML('beforeend',`<h3 style="margin:24px 0 0">Visitas e acções (últimos 30 dias)</h3><div class="stats" style="margin-top:12px"><div class="stat"><span>Visitas</span><strong>${v}</strong></div><div class="stat"><span>Pedidos enviados</span><strong>${q}</strong></div><div class="stat"><span>Conversão</span><strong>${v?(q/v*100).toFixed(1):0}%</strong></div><div class="stat"><span>Cliques WhatsApp</span><strong>${c('wa_click')}</strong></div></div><div class="stats" style="margin-top:12px"><div class="stat"><span>Começaram o formulário</span><strong>${fs}</strong></div><div class="stat"><span>Desistiram a meio</span><strong>${fs?Math.max(0,Math.round((1-q/fs)*100)):0}%</strong></div><div class="stat"><span>Usaram "Ajude-me a escolher"</span><strong>${c('help_used')}</strong></div><div class="stat"><span>Cliques em categorias</span><strong>${c('category_click')}</strong></div></div><p style="font-size:12px;color:#68736f">Consultas de pedido: ${c('track_used')} · Detalhes de produto: ${c('product_view')} · Códigos copiados: ${c('copy_code')}. Sem cookies nem dados pessoais; respeita Do Not Track.</p>`);
 }
 
 loadPublicSettings();
+
+document.addEventListener('focusin',e=>{if(e.target.matches('input,select,textarea'))document.body.classList.add('typing')});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches('input,select,textarea'))document.body.classList.remove('typing')},50));
+
+// Medição de desistências: marca quem começa a preencher o formulário (uma vez por visita)
+$('leadForm').addEventListener('focusin',()=>{try{if(sessionStorage.getItem('fs'))return;sessionStorage.setItem('fs','1')}catch(e){}track('form_start')});
