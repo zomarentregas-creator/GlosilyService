@@ -62,8 +62,6 @@ body.addEventListener('click',e=>{
   }
 });
 open.addEventListener('click',()=>{step=0;ans={};render();dlg.showModal()});
-// Cartões do topo: a mochila 3D muda de cor e forma conforme o cartão
-document.querySelectorAll('.svc .card').forEach((c,i)=>['pointerenter','focus','click'].forEach(ev=>c.addEventListener(ev,()=>window.glosilyFx&&glosilyFx.variant(i))));
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.close()});
 document.addEventListener('glosily:lang',()=>{if(dlg.open)render()});
 })();

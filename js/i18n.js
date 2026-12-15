@@ -83,14 +83,11 @@ function apply(){
   document.dispatchEvent(new Event('glosily:lang'));
   walk();
 }
-const $b=document.getElementById('langBtn'),$t=document.getElementById('themeBtn'),$f=document.getElementById('fxBtn');
+const $b=document.getElementById('langBtn'),$t=document.getElementById('themeBtn');
 function theme(t){document.documentElement.dataset.theme=t;$t.textContent=t==='light'?'☾':'☀';put('theme',t)}
 theme(get('theme')==='light'?'light':'dark');
-// No telemóvel o 3D começa desligado para poupar dados (cerca de 600 KB); o botão 3D liga-o.
-let fxOff=get('fx3d')==='off'||(get('fx3d')!=='on'&&matchMedia('(max-width:760px)').matches);$f.classList.toggle('off',fxOff);$f.setAttribute('aria-pressed',String(!fxOff));
 $b.onclick=()=>{lang=lang==='en'?'pt':'en';put('lang',lang);apply()};
 $t.onclick=()=>theme(document.documentElement.dataset.theme==='light'?'dark':'light');
-$f.onclick=()=>{put('fx3d',fxOff?'on':'off');location.reload()};
 const $d=document.getElementById('dock'),$dt=document.getElementById('dockToggle');
 if($dt)$dt.onclick=()=>{const o=$d.classList.toggle('open');$dt.setAttribute('aria-expanded',String(o))};
 apply();
