@@ -365,3 +365,9 @@ main .btn.outline,main .btn.light{background:transparent;color:var(--mist);borde
 [data-theme=light] .svc .card.on svg{stroke:#fff}[data-theme=light] .svc .card.on small{color:#ddd}
 [data-theme=light] .hero-credit,[data-theme=light] .hero-credit a{color:#5e5e5e}
 [data-theme=light] .sidebar .brand{color:#ededed}
+.lg-mark{height:34px}header .brand .lg-word{height:26px}
+[data-theme=light] .guide{background:#f1f1f1e6;border-color:#2b2b2b1f}
+[data-theme=light] .guide a{color:#5e5e5e}[data-theme=light] .guide a i{border-color:#2b2b2b40}
+[data-theme=light] .guide a.done{color:#2b2b2b}[data-theme=light] .guide a.done i{background:#2b2b2b;border-color:#2b2b2b;color:#fff}
+[data-theme=light] .guide a.now{background:#2b2b2b14;color:#1f1f1f}[data-theme=light] .guide a.now i{background:#2b2b2b;border-color:#2b2b2b;color:#fff}
+[data-theme=light] .dock{background:#fafafae0;border-color:#2b2b2b26}[data-theme=light] .dock button{color:#2b2b2b}[data-theme=light] .dock button:hover{background:#2b2b2b14}
