@@ -371,3 +371,4 @@ main .btn.outline,main .btn.light{background:transparent;color:var(--mist);borde
 [data-theme=light] .guide a.done{color:#2b2b2b}[data-theme=light] .guide a.done i{background:#2b2b2b;border-color:#2b2b2b;color:#fff}
 [data-theme=light] .guide a.now{background:#2b2b2b14;color:#1f1f1f}[data-theme=light] .guide a.now i{background:#2b2b2b;border-color:#2b2b2b;color:#fff}
 [data-theme=light] .dock{background:#fafafae0;border-color:#2b2b2b26}[data-theme=light] .dock button{color:#2b2b2b}[data-theme=light] .dock button:hover{background:#2b2b2b14}
+.sidebar .brand:after{content:none!important}
