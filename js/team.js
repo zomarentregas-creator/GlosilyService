@@ -319,6 +319,12 @@ $('tabContent').addEventListener('change',async e=>{
 });
 
 // ---------------------------------------------------------------- Exportar pedidos
+window.teamNewBroadcast=async(title,message,ids)=>{
+  const {data,error}=await db.from('broadcasts').insert({title,message,audience:{lot:true},recipients:ids}).select().single();
+  if(error){toast('Erro ao preparar a mensagem.');return}
+  if(!loaded.bc){await loadBcs();loaded.bc=1}else bcs.unshift(data);
+  openBc=bcs.find(b=>b.id===data.id)||data;showTab('broadcast');toast(`Mensagem preparada para ${ids.length} clientes.`);
+};
 window.exportLeads=()=>csv([['Data','Nome','Telefone','E-mail','Produto','Quantidade','Estado','Fase','Valor cotado (MT)','Envio','Código','Não quer divulgação'],
   ...leads.map(l=>[fmtD(l.created_at),l.name,l.phone,l.email,l.product,l.quantity,l.status,l.stage,l.quote_amount??'',l.shipping||'',l.track_code,l.no_broadcast?'Sim':''])],`pedidos-glosily-${new Date().toISOString().slice(0,10)}.csv`);
 

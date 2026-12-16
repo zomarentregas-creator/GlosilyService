@@ -107,6 +107,7 @@ $('trackForm').addEventListener('submit',async e=>{
   $('trackResult').innerHTML=`<div class="tr-head"><b>${esc(d.product)}</b><span>${T('Pedido de ')}${fmt(d.created_at)}${T(' · actualizado a ')}${fmt(d.updated_at)}</span></div>`
     +(d.stage==='Cancelado'?`<p class="tr-note">${T('Este pedido foi cancelado. Contacte-nos para mais informação.')}</p>`
       :`<ol class="tl">${STAGES.map((s,k)=>`<li class="${k<i?'done':k===i?'now':''}"><i></i><span>${T(s)}</span></li>`).join('')}</ol>`)
+    +(d.eta?`<p class="tr-note">${T('Chegada prevista: ')}${new Date(d.eta+'T12:00').toLocaleDateString(document.documentElement.lang==='en'?'en-GB':'pt-PT',{day:'numeric',month:'long',year:'numeric'})}</p>`:'')
     +(d.public_note?`<p class="tr-note">${esc(d.public_note)}</p>`:'');
   $('trackResult').hidden=false;
   track('track_used');
@@ -214,6 +215,9 @@ if(db)db.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')closeAdmin()});
 const TABS={leads:['Clientes e pedidos','Pedidos de orçamento, fase de cada encomenda e contacto com o cliente.'],
   support:['Assistência','Pedidos de ajuda enviados pelos clientes no site.'],
   broadcast:['Broadcast','Mensagens preparadas para vários clientes de uma vez, enviadas por si no WhatsApp.'],
+  calc:['Calculadora de cotação','Preço final com frete, alfândega e margem, guardado no pedido.'],
+  batches:['Lotes de envio','Vários pedidos no mesmo envio aéreo ou contentor, com a mesma fase e data prevista.'],
+  payments:['Pagamentos','Sinais e saldos de cada pedido, e quem ainda deve.'],
   products:['Produtos e preços','O que aparece no catálogo do site: fotos, descrições, preços e disponibilidade.'],
   content:['Conteúdos do site','Textos, aviso, dados do negócio, perguntas frequentes, opiniões e categorias.'],
   overview:['Visão geral','Resumo dos pedidos e das visitas.'],
@@ -246,7 +250,7 @@ function updateStats(){
 function renderLeads(){
   const q=($('search')?.value||'').toLowerCase(),st=$('filterStatus')?.value||'',sg=$('filterStage')?.value||'';
   const data=leads.filter(x=>(!st||x.status===st)&&(!sg||x.stage===sg)&&[x.name,x.phone,x.email,x.product,x.track_code].join(' ').toLowerCase().includes(q));
-  $('leadRows').innerHTML=data.length?data.map(x=>`<tr><td><b>${esc(x.name)}</b><br><span style="color:#87918a">${esc(x.email||'Sem e-mail')}</span><br><span style=\"color:#87918a;font-size:11px\">${esc(x.track_code||'')}</span></td><td>${esc(x.product)}${x.quantity?`<br><span style="color:#87918a">${esc(x.quantity)}</span>`:''}</td><td>${esc(x.phone)}</td><td><span class="status ${esc(x.status)}">${esc(x.status)}</span><br><span class="stage-txt">${esc(x.stage||'')}</span>${x.quote_amount!=null?`<br><span class="stage-txt">${fmtMT(x.quote_amount)}${x.shipping?' · '+esc(x.shipping):''}</span>`:''}</td><td>${new Date(x.created_at).toLocaleDateString('pt-PT')}</td><td><div class="row-actions"><button class="iconbtn" onclick="editLead('${esc(x.id)}')">Editar</button><button class="iconbtn" onclick="routeLead('${esc(x.id)}')">Contactar</button><button class="iconbtn" onclick="deleteLead('${esc(x.id)}')">Apagar</button></div></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Ainda não existem clientes com estes critérios.</td></tr>';
+  $('leadRows').innerHTML=data.length?data.map(x=>`<tr><td><b>${esc(x.name)}</b><br><span style="color:#87918a">${esc(x.email||'Sem e-mail')}</span><br><span style=\"color:#87918a;font-size:11px\">${esc(x.track_code||'')}</span></td><td>${esc(x.product)}${x.quantity?`<br><span style="color:#87918a">${esc(x.quantity)}</span>`:''}</td><td>${esc(x.phone)}</td><td><span class="status ${esc(x.status)}">${esc(x.status)}</span><br><span class="stage-txt">${esc(x.stage||'')}${x.shipment_id&&window.lotName&&lotName(x.shipment_id)?' · lote '+esc(lotName(x.shipment_id)):''}</span>${x.quote_amount!=null?`<br><span class="stage-txt">${fmtMT(x.quote_amount)}${x.shipping?' · '+esc(x.shipping):''}</span>`:''}</td><td>${new Date(x.created_at).toLocaleDateString('pt-PT')}</td><td><div class="row-actions"><button class="iconbtn" onclick="editLead('${esc(x.id)}')">Editar</button><button class="iconbtn" onclick="routeLead('${esc(x.id)}')">Contactar</button><button class="iconbtn" onclick="calcFor('${esc(x.id)}')">Calcular</button><button class="iconbtn" onclick="deleteLead('${esc(x.id)}')">Apagar</button></div></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Ainda não existem clientes com estes critérios.</td></tr>';
   updateStats();
 }
 
@@ -302,7 +306,7 @@ $('crmForm').addEventListener('submit',async e=>{
 
 async function deleteLead(id){
   const x=leads.find(l=>l.id===id);
-  if(!x||!confirm(`Apagar o cliente "${x.name}"? Esta acção não pode ser desfeita.`))return;
+  if(!x||!confirm(`Apagar o cliente "${x.name}"? Os pagamentos registados deste pedido também são apagados. Esta acção não pode ser desfeita.`))return;
   const {error}=await db.from('leads').delete().eq('id',id);
   if(error){toast('Erro ao apagar o cliente.');return}
   await loadLeads();

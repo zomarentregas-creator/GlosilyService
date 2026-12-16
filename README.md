@@ -19,6 +19,9 @@ Website de importação de mochilas, pastas e acessórios. Os clientes pedem uma
 | Pedidos | Pedidos de orçamento: estado, fase visível ao cliente, valor cotado, tipo de envio, contacto por WhatsApp, exportar CSV |
 | Assistência | Pedidos de ajuda que os clientes enviam em "Pedir assistência"; responder pelo WhatsApp e marcar como resolvido |
 | Broadcast | Escolher clientes (estado, fase, produto, data) e preparar uma mensagem personalizada; abrir cada conversa no WhatsApp com um toque, ou exportar CSV |
+| Calculadora | Preço final a partir do preço do fornecedor, câmbio, frete (kg ou m³), alfândega e margem; guarda o valor no pedido. As taxas são só da equipa (`team_settings`) |
+| Lotes de envio | Junta pedidos no mesmo envio; mudar a fase do lote muda a de todos os pedidos, e o cliente vê a chegada prevista em "Acompanhar" |
+| Pagamentos | Sinais e saldos por pedido (`payments`), total em falta e lembrete por WhatsApp |
 | Produtos e preços | Adicionar, editar, esconder e apagar produtos, com fotos (Supabase Storage) e preços em MT |
 | Conteúdos do site | Aviso no topo, textos principais, dados do negócio (prazos, pagamento, alfândega, devoluções), perguntas frequentes, opiniões e categorias |
 | Visão geral | Resumo dos pedidos e das visitas |
@@ -35,6 +38,7 @@ js/config.js                       URL e chave pública do Supabase
 js/app.js                          Lógica do site e da gestão (pedidos)
 js/site.js                         Conteúdos vindos do Supabase e janela "Pedir assistência"
 js/team.js                         Área da equipa: assistência, broadcast, produtos e preços, conteúdos
+js/team2.js                        Área da equipa: calculadora, lotes de envio, pagamentos
 css/team.css                       Estilos da área da equipa
 supabase/migrations/*.sql          Esquema da base de dados e políticas de segurança
 supabase/seed_staff.sql            Dar acesso de gestão a um utilizador

@@ -84,3 +84,17 @@
 .sup-form input,.sup-form select,.sup-form textarea{width:100%;background:#040d24;color:var(--mist);border:1px solid #ffffff2b;border-radius:10px;padding:11px;font:inherit;font-size:14px}
 [data-theme=light] .sup-form input,[data-theme=light] .sup-form select,[data-theme=light] .sup-form textarea{background:#fff;color:#0c1c40;border-color:#0c1c4033}
 .linkbtn+.linkbtn{margin-left:4px}
+
+/* Calculadora, lotes, pagamentos */
+:is(.admin,.modal) .stat strong.sm{font-size:18px}
+:is(.admin,.modal) .calc-t{min-width:0;font-size:13px}
+:is(.admin,.modal) .calc-t td:last-child{text-align:right;white-space:nowrap}
+:is(.admin,.modal) .calc-t tr.sub td{font-weight:700;border-top:2px solid #dde3ef}
+:is(.admin,.modal) .calc-t tr.tot td{font-weight:800;font-size:16px;color:#1b52c4;background:#f2f6ff}
+:is(.admin,.modal) .calc .panel .btn{margin-top:12px}
+:is(.admin,.modal) .stage-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:4px 0 16px}
+:is(.admin,.modal) .stage-row .field{display:grid;gap:6px;font-size:12px;font-weight:700;color:#3a4660}
+:is(.admin,.modal) .stage-row select{padding:10px;border:1px solid #dde3ef;border-radius:10px;font:inherit;font-size:13px}
+:is(.admin,.modal) .pick{display:grid;gap:8px;margin-bottom:14px;max-height:320px;overflow:auto}
+:is(.admin,.modal) .due{color:#b4451f}
+:is(.admin,.modal) .iconbtn:disabled{opacity:.5;cursor:not-allowed}
