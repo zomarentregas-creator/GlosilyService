@@ -22,7 +22,7 @@ const Q=[
 ];
 let step=0,ans={};
 const lab=(o)=>en()?o[2]:o[1];
-const C=window.GLOSILY_CONTENT||{},P=C.products||[],byId=id=>P.find(p=>p.id===id);
+const byId=id=>(((window.GLOSILY_CONTENT||{}).products)||[]).find(p=>p.id===id);
 const OTHER='Outro produto / pedido personalizado';
 function pick(){
   const map={escola:ans.when==='ja'?'mochila-we-power':'mochila-escolar',trabalho:'mochila-we-power',luz:'ring-light-21',som:'coluna-hopestar-a80'};

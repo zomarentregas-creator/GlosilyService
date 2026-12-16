@@ -12,13 +12,30 @@ Website de importação de mochilas, pastas e acessórios. Os clientes pedem uma
   - configuração do WhatsApp e e-mail da empresa.
 - **Protecções**: campo anti-spam (honeypot), limite de envios no navegador, validação na base de dados e Row Level Security.
 
+## Área da equipa (rodapé do site → "Área da equipa")
+
+| Secção | Para quê |
+| --- | --- |
+| Pedidos | Pedidos de orçamento: estado, fase visível ao cliente, valor cotado, tipo de envio, contacto por WhatsApp, exportar CSV |
+| Assistência | Pedidos de ajuda que os clientes enviam em "Pedir assistência"; responder pelo WhatsApp e marcar como resolvido |
+| Broadcast | Escolher clientes (estado, fase, produto, data) e preparar uma mensagem personalizada; abrir cada conversa no WhatsApp com um toque, ou exportar CSV |
+| Produtos e preços | Adicionar, editar, esconder e apagar produtos, com fotos (Supabase Storage) e preços em MT |
+| Conteúdos do site | Aviso no topo, textos principais, dados do negócio (prazos, pagamento, alfândega, devoluções), perguntas frequentes, opiniões e categorias |
+| Visão geral | Resumo dos pedidos e das visitas |
+| Configurações | WhatsApp e e-mail da empresa |
+
+Os conteúdos ficam no Supabase (tabelas `site_content`, `products`, `categories`); `js/content.js` só é usado se a base de dados não responder.
+
 ## Estrutura
 
 ```
 index.html                         Página e área de gestão
 css/styles.css                     Estilos
 js/config.js                       URL e chave pública do Supabase
-js/app.js                          Lógica do site e da gestão
+js/app.js                          Lógica do site e da gestão (pedidos)
+js/site.js                         Conteúdos vindos do Supabase e janela "Pedir assistência"
+js/team.js                         Área da equipa: assistência, broadcast, produtos e preços, conteúdos
+css/team.css                       Estilos da área da equipa
 supabase/migrations/*.sql          Esquema da base de dados e políticas de segurança
 supabase/seed_staff.sql            Dar acesso de gestão a um utilizador
 .github/workflows/pages.yml        Publicação automática no GitHub Pages

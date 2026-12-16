@@ -22,6 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700&family=Sora:wght@300;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css?v=11">
 <link rel="stylesheet" href="css/theme-azul.css?v=13">
+<link rel="stylesheet" href="css/team.css?v=1">
 </head>
 <body>
 <a class="skip" href="#produtos">Saltar para o conteúdo</a>
@@ -65,17 +66,17 @@
       <button type="button" class="hs" style="left:58%;top:57%" aria-label="Envio aéreo ou marítimo"><span>Envio aéreo ou marítimo</span></button>
       <button type="button" class="hs" style="left:80%;top:62%" aria-label="Acompanhamento até à entrega"><span>Acompanhamento até à entrega</span></button>
     </div>
-    <div class="gc gc1"><small>Envio</small><b>Aéreo ou marítimo</b><span class="gc-ico" aria-hidden="true">✈ &nbsp;⛴</span></div>
-    <a class="gc gc2" href="#produtos"><img src="img/mochila-we-power.jpg" alt="" loading="lazy"><span><small>Entrega imediata</small><b>Mochila We Power</b><i>Ring light 21"</i></span></a>
-    <div class="hx-copy"><p class="kicker">China → Moçambique</p><p class="lead">Da China até si, por encomenda.</p><p class="sub">Compra, envio e entrega: nós tratamos de tudo por si.</p>
+    <div class="gc gc1"><small data-ct="hero_card1_label">Envio</small><b data-ct="hero_card1_title">Aéreo ou marítimo</b><span class="gc-ico" aria-hidden="true">✈ &nbsp;⛴</span></div>
+    <a class="gc gc2" href="#produtos"><img src="img/mochila-we-power.jpg" alt="" loading="lazy"><span><small data-ct="hero_card2_label">Entrega imediata</small><b data-ct="hero_card2_title">Mochila We Power</b><i data-ct="hero_card2_sub">Ring light 21"</i></span></a>
+    <div class="hx-copy"><p class="kicker" data-ct="hero_kicker">China → Moçambique</p><p class="lead" data-ct="hero_lead">Da China até si, por encomenda.</p><p class="sub" data-ct="hero_sub">Compra, envio e entrega: nós tratamos de tudo por si.</p>
       <div class="actions"><a class="btn" href="#contacto">Pedir orçamento</a><a class="btn outline wa-link" href="https://wa.me/258875366060" target="_blank" rel="noopener">WhatsApp</a></div></div>
-    <div class="hx-foot"><div class="why-us"><small><i></i>Porquê nós</small><p>Compra personalizada, fornecedores confiáveis e acompanhamento até à entrega.</p></div>
+    <div class="hx-foot"><div class="why-us"><small><i></i>Porquê nós</small><p data-ct="why_us">Compra personalizada, fornecedores confiáveis e acompanhamento até à entrega.</p></div>
       <div class="svc"><button class="card on" onclick="glosilyFilter('Mochilas')"><svg viewBox="0 0 24 24"><path d="M9 6a3 3 0 016 0M6 9a3 3 0 013-3h6a3 3 0 013 3v11H6zM9 15h6"/></svg><b>Mochilas</b><small>Escola e trabalho</small></button><button class="card" onclick="glosilyFilter('Electrónicos')"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="3"/><circle cx="12" cy="14" r="3"/><path d="M12 7h.01"/></svg><b>Electrónicos</b><small>Som, luz e mais</small></button><button class="card" onclick="selectProduct('Outro produto / pedido personalizado')"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></svg><b>Por encomenda</b><small>Qualquer produto</small></button></div></div>
   </div>
   <small class="hero-credit">Foto: <a href="https://unsplash.com/@albertstoynov?utm_source=glosilyservice&amp;utm_medium=referral" target="_blank" rel="noopener">Albert Stoynov</a> no Unsplash</small></section>
 
 <section id="produtos"><div class="wrap">
-  <div class="section-head"><div><div class="tag">Catálogo</div><h2>Alguns dos nossos produtos.</h2></div><div class="head-side"><p>Os produtos com "Entrega imediata" já estão disponíveis. Os outros, e tudo o que não está aqui, importamos por encomenda.</p><button type="button" class="btn outline help-btn" id="helpBtn">Ajude-me a escolher</button></div></div>
+  <div class="section-head"><div><div class="tag">Catálogo</div><h2 data-ct="catalog_title">Alguns dos nossos produtos.</h2></div><div class="head-side"><p data-ct="catalog_text">Os produtos com "Entrega imediata" já estão disponíveis. Os outros, e tudo o que não está aqui, importamos por encomenda.</p><button type="button" class="btn outline help-btn" id="helpBtn">Ajude-me a escolher</button></div></div>
   <div class="filters" id="filters" hidden></div>
   <div class="products" id="catalog">
     <article class="product"><div class="product-art"><div class="mini-bag"></div></div><div class="product-info"><h3>Mochila urbana</h3><p>Design versátil para o dia-a-dia, trabalho ou universidade.</p><div class="product-bottom"><span class="price">Sob cotação</span><button class="small-btn" onclick="selectProduct('Mochila urbana')">Tenho interesse ↗</button></div></div></article>
@@ -84,10 +85,10 @@
   </div>
 </div></section>
 
-<section id="categorias"><div class="wrap"><div class="section-head"><div><div class="tag">Por encomenda</div><h2>Diga-nos o que procura. Nós tratamos de tudo.</h2></div><p>Envie o nome, uma foto ou um link do produto. Procuramos fornecedores confiáveis e enviamos o orçamento.</p></div>
+<section id="categorias"><div class="wrap"><div class="section-head"><div><div class="tag">Por encomenda</div><h2 data-ct="cats_title">Diga-nos o que procura. Nós tratamos de tudo.</h2></div><p data-ct="cats_text">Envie o nome, uma foto ou um link do produto. Procuramos fornecedores confiáveis e enviamos o orçamento.</p></div>
   <div class="cats" id="cats"></div><p class="credit" id="catCredit"></p></div></section>
 
-<section class="how" id="processo"><div class="wrap"><div class="section-head"><div><div class="tag">Processo simples</div><h2>Da pesquisa à entrega.</h2></div><p>Um processo acompanhado pela nossa equipa, com comunicação clara em cada etapa.</p></div>
+<section class="how" id="processo"><div class="wrap"><div class="section-head"><div><div class="tag">Processo simples</div><h2 data-ct="process_title">Da pesquisa à entrega.</h2></div><p data-ct="process_text">Um processo acompanhado pela nossa equipa, com comunicação clara em cada etapa.</p></div>
   <div class="steps"><div class="step"><div class="num">01</div><h3>Conte-nos o que procura</h3><p>Indique o produto, modelo, quantidade e quaisquer referências que tenha.</p></div><div class="step"><div class="num">02</div><h3>Receba a sua cotação</h3><p>Analisamos o pedido e entramos em contacto com preço estimado, prazo e condições.</p></div><div class="step"><div class="num">03</div><h3>Acompanhe o pedido</h3><p>Após a confirmação, mantemos comunicação sobre o progresso da importação.</p></div></div>
   <div class="why"><div class="why-img"><img id="shipImg" alt="Contentores num porto" loading="lazy"><small class="credit" id="shipCredit"></small></div>
     <ul class="why-list"><li><b>Compra personalizada</b><span>Compramos exactamente o produto que pediu, no modelo, cor e quantidade certos.</span></li><li><b>Fornecedores confiáveis</b><span>Escolhemos com quem trabalhar na China para que compre com segurança.</span></li><li><b>Envio por via aérea ou marítima</b><span>Mais rápido pelo ar ou mais económico pelo mar: a escolha é sua.</span></li><li><b>Acompanhamento até à entrega</b><span>Acompanhe cada fase da encomenda aqui no site, com o seu código.</span></li></ul></div>
@@ -95,9 +96,9 @@
 </div></section>
 
 <section id="provas" hidden><div class="wrap"><div class="section-head"><div><div class="tag">Opiniões</div><h2>Quem já pediu connosco.</h2></div></div><div class="quotes" id="quotes"></div></div></section>
-<section id="faq"><div class="wrap"><div class="section-head"><div><div class="tag">Perguntas frequentes</div><h2>Tire as suas dúvidas.</h2></div><p>Não encontrou a resposta? Escreva-nos pelo formulário ou pelo WhatsApp.</p></div><div class="faq" id="faqList"></div></div></section>
+<section id="faq"><div class="wrap"><div class="section-head"><div><div class="tag">Perguntas frequentes</div><h2 data-ct="faq_title">Tire as suas dúvidas.</h2></div><p data-ct="faq_text">Não encontrou a resposta? Escreva-nos pelo formulário ou pelo WhatsApp.</p></div><div class="faq" id="faqList"></div></div></section>
 <section class="lead-section" id="contacto"><div class="wrap lead-grid">
-  <div><div class="eyebrow">Vamos conversar</div><h2>Faça a sua encomenda connosco.</h2><p>Diga-nos o que procura e quantas unidades. Respondemos com o orçamento e tratamos de tudo: compra, envio e acompanhamento até à entrega.</p><p>Também pode pedir produtos que não estejam no catálogo: envie o nome, uma foto ou um link.</p><ul class="contact-list" id="contactList" hidden></ul></div>
+  <div><div class="eyebrow">Vamos conversar</div><h2 data-ct="contact_title">Faça a sua encomenda connosco.</h2><p data-ct="contact_text">Diga-nos o que procura e quantas unidades. Respondemos com o orçamento e tratamos de tudo: compra, envio e acompanhamento até à entrega.</p><p data-ct="contact_text2">Também pode pedir produtos que não estejam no catálogo: envie o nome, uma foto ou um link.</p><ul class="contact-list" id="contactList" hidden></ul></div>
   <form class="lead-form" id="leadForm"><div class="confirm" id="confirmBox" hidden tabindex="-1" role="status">
       <div class="route" aria-hidden="true"><span>China</span><i><b>✈</b></i><span>Moçambique</span></div>
       <h3>Pedido recebido!</h3>
@@ -124,9 +125,10 @@
 </div></section>
 <section id="acompanhar"><div class="wrap"><div class="section-head"><div><div class="tag">Acompanhamento</div><h2>Onde está o seu pedido?</h2></div><p>Introduza o código recebido ao fazer o pedido e os 4 últimos dígitos do seu telefone.</p></div>
   <form class="track-form" id="trackForm"><input id="trackCode" placeholder="GLS-XXXXXX" maxlength="10" required autocomplete="off" aria-label="Código do pedido"><input id="trackPhone" placeholder="Últimos 4 dígitos do telefone" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required aria-label="Últimos 4 dígitos do telefone"><button class="btn" type="submit">Consultar</button></form>
-  <div class="error" id="trackError" role="alert"></div><div class="track-result" id="trackResult" hidden></div></div></section>
+  <div class="error" id="trackError" role="alert"></div><div class="track-result" id="trackResult" hidden></div>
+  <p class="help-line"><span>Precisa de ajuda com um pedido ou produto?</span> <button type="button" class="btn outline" data-support>Pedir assistência</button></p></div></section>
 </main>
-<footer><div class="wrap foot"><span>© <span id="year"></span> GlosilyService. Todos os direitos reservados.</span><span class="foot-contact" id="footContact"></span><span>Importação · Atendimento · Acompanhamento</span><button type="button" class="linkbtn" onclick="openAdmin()">Área da equipa</button></div></footer>
+<footer><div class="wrap foot"><span>© <span id="year"></span> GlosilyService. Todos os direitos reservados.</span><span class="foot-contact" id="footContact"></span><span>Importação · Atendimento · Acompanhamento</span><button type="button" class="linkbtn" data-support>Assistência</button><button type="button" class="linkbtn" onclick="openAdmin()">Área da equipa</button></div></footer>
 
 <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" hidden>WhatsApp</a>
 
@@ -138,28 +140,45 @@
   </form></div></div>
 
 <div class="admin" id="admin">
-  <aside class="sidebar"><div class="brand">Glosily<span>Service.</span></div><button class="sidebtn active" onclick="showTab('leads',this)">▦ &nbsp; Clientes e pedidos</button><button class="sidebtn" onclick="showTab('overview',this)">◫ &nbsp; Visão geral</button><button class="sidebtn" onclick="showTab('settings',this)">⚙ &nbsp; Configurações</button><button class="sidebtn sidebottom" onclick="closeAdmin()">← &nbsp; Voltar ao site</button><button class="sidebtn" onclick="logout()">⎋ &nbsp; Terminar sessão</button></aside>
-  <div class="admin-main"><div class="admin-top"><div><h2 id="adminTitle">Clientes e pedidos</h2><p>Gestão de leads, pré-atendimento e encaminhamento.</p></div><button class="btn" onclick="openLeadModal()">+ Novo cliente</button></div>
-    <div class="stats"><div class="stat"><span>Total de pedidos</span><strong id="statTotal">0</strong></div><div class="stat"><span>Novos</span><strong id="statNew">0</strong></div><div class="stat"><span>Em atendimento</span><strong id="statActive">0</strong></div><div class="stat"><span>Convertidos</span><strong id="statWon">0</strong></div></div>
-    <div id="tabLeads" class="panel"><div class="panel-head"><h3>Base de clientes</h3><div class="toolbar"><input id="search" placeholder="Pesquisar nome ou contacto..." oninput="renderLeads()"><select id="filterStatus" onchange="renderLeads()"><option value="">Todos os estados</option><option>Novo</option><option>Contactado</option><option>Qualificado</option><option>Fechado</option><option>Perdido</option></select></div></div><div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Produto</th><th>Contacto</th><th>Estado</th><th>Data</th><th>Acções</th></tr></thead><tbody id="leadRows"></tbody></table></div></div>
+  <aside class="sidebar"><div class="brand">Glosily<span>Service.</span></div><nav class="sidenav" aria-label="Secções da gestão">
+    <button class="sidebtn active" data-tab="leads" onclick="showTab('leads',this)"><i>▦</i><span>Pedidos</span></button>
+    <button class="sidebtn" data-tab="support" onclick="showTab('support',this)"><i>✆</i><span>Assistência</span><b class="nbadge" id="supBadge" hidden></b></button>
+    <button class="sidebtn" data-tab="broadcast" onclick="showTab('broadcast',this)"><i>📣</i><span>Broadcast</span></button>
+    <button class="sidebtn" data-tab="products" onclick="showTab('products',this)"><i>🏷</i><span>Produtos e preços</span></button>
+    <button class="sidebtn" data-tab="content" onclick="showTab('content',this)"><i>✎</i><span>Conteúdos do site</span></button>
+    <button class="sidebtn" data-tab="overview" onclick="showTab('overview',this)"><i>◫</i><span>Visão geral</span></button>
+    <button class="sidebtn" data-tab="settings" onclick="showTab('settings',this)"><i>⚙</i><span>Configurações</span></button>
+    <button class="sidebtn sidebottom" onclick="closeAdmin()"><i>←</i><span>Voltar ao site</span></button><button class="sidebtn" onclick="logout()"><i>⎋</i><span>Sair</span></button></nav></aside>
+  <div class="admin-main"><div class="admin-top"><div><h2 id="adminTitle">Clientes e pedidos</h2><p id="adminSub">Pedidos de orçamento, fase de cada encomenda e contacto com o cliente.</p></div><button class="btn" id="adminAction" onclick="openLeadModal()">+ Novo cliente</button></div>
+    <div class="stats" id="leadStats"><div class="stat"><span>Total de pedidos</span><strong id="statTotal">0</strong></div><div class="stat"><span>Novos</span><strong id="statNew">0</strong></div><div class="stat"><span>Em atendimento</span><strong id="statActive">0</strong></div><div class="stat"><span>Convertidos</span><strong id="statWon">0</strong></div></div>
+    <div id="tabLeads" class="panel"><div class="panel-head"><h3>Base de clientes</h3><div class="toolbar"><input id="search" placeholder="Pesquisar nome ou contacto..." oninput="renderLeads()"><select id="filterStatus" onchange="renderLeads()"><option value="">Todos os estados</option><option>Novo</option><option>Contactado</option><option>Qualificado</option><option>Fechado</option><option>Perdido</option></select><select id="filterStage" onchange="renderLeads()"><option value="">Todas as fases</option><option>Pedido recebido</option><option>Cotação enviada</option><option>Confirmado</option><option>Em trânsito</option><option>Desalfandegamento</option><option>Pronto para levantar</option><option>Entregue</option><option>Cancelado</option></select><button class="iconbtn" onclick="exportLeads()">Exportar CSV</button></div></div><div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Produto</th><th>Contacto</th><th>Estado e fase</th><th>Data</th><th>Acções</th></tr></thead><tbody id="leadRows"></tbody></table></div></div>
+    <div id="tabSupport" style="display:none"></div>
+    <div id="tabBroadcast" style="display:none"></div>
+    <div id="tabProducts" style="display:none"></div>
+    <div id="tabContent" style="display:none"></div>
     <div id="tabOverview" class="panel" style="display:none"><div class="panel-head"><h3>Resumo operacional</h3></div><p style="color:#68736f;font-size:13px;line-height:1.7">Utilize a lista de clientes para acompanhar cada pedido. Actualize o estado após cada contacto e encaminhe o atendimento para WhatsApp ou e-mail a partir da ficha do cliente.</p><div id="overviewText"></div></div>
     <div id="tabSettings" class="panel" style="display:none"><div class="panel-head"><h3>Configuração dos canais</h3></div><p style="color:#68736f;font-size:13px">Defina os dados da empresa para que os botões de encaminhamento abram os canais correctos.</p><div class="modal-form"><div class="field"><label>Número WhatsApp (com indicativo, sem + ou espaços)</label><input id="settingWa" placeholder="258841234567"></div><div class="field"><label>E-mail de atendimento</label><input id="settingEmail" type="email" placeholder="contacto@empresa.co.mz"></div><button class="btn" onclick="saveSettings()">Guardar configurações</button><p class="form-note">Estes dados são públicos: aparecem no botão de WhatsApp do site e nos atalhos de contacto.</p></div></div>
   </div>
 </div>
 
 <div class="modal" id="leadModal"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h3 id="modalTitle">Novo cliente</h3><button class="close" onclick="closeLeadModal()" aria-label="Fechar">✕</button></div><form id="crmForm" class="modal-form">
-<input type="hidden" id="editId"><div class="field"><label>Nome *</label><input id="crmName" required></div><div class="field"><label>Telefone / WhatsApp *</label><input id="crmPhone" required></div><div class="field"><label>E-mail</label><input id="crmEmail" type="email"></div><div class="field"><label>Produto / pedido *</label><input id="crmProduct" required maxlength="160"></div><div class="field"><label>Quantidade</label><input id="crmQty" maxlength="60" placeholder="Ex.: 10 unidades"></div><div class="field"><label>Estado do atendimento</label><select id="crmStatus"><option>Novo</option><option>Contactado</option><option>Qualificado</option><option>Fechado</option><option>Perdido</option></select></div><div class="field"><label>Fase do pedido (visível ao cliente)</label><select id="crmStage"><option>Pedido recebido</option><option>Cotação enviada</option><option>Confirmado</option><option>Em trânsito</option><option>Desalfandegamento</option><option>Pronto para levantar</option><option>Entregue</option><option>Cancelado</option></select></div><div class="field"><label>Nota para o cliente (visível, máx. 300)</label><input id="crmPublic" maxlength="300" placeholder="Ex.: Chegada prevista na próxima semana"></div><div class="field"><label>Notas de pré-atendimento</label><textarea id="crmNotes" placeholder="Necessidade, orçamento, urgência, próximos passos..."></textarea></div><div class="modal-actions"><button type="button" class="small-btn" onclick="closeLeadModal()">Cancelar</button><button class="btn" type="submit">Guardar cliente</button></div></form></div></div>
+<input type="hidden" id="editId"><div class="field"><label>Nome *</label><input id="crmName" required></div><div class="field"><label>Telefone / WhatsApp *</label><input id="crmPhone" required></div><div class="field"><label>E-mail</label><input id="crmEmail" type="email"></div><div class="field"><label>Produto / pedido *</label><input id="crmProduct" required maxlength="160"></div><div class="field"><label>Quantidade</label><input id="crmQty" maxlength="60" placeholder="Ex.: 10 unidades"></div><div class="field"><label>Estado do atendimento</label><select id="crmStatus"><option>Novo</option><option>Contactado</option><option>Qualificado</option><option>Fechado</option><option>Perdido</option></select></div><div class="field"><label>Fase do pedido (visível ao cliente)</label><select id="crmStage"><option>Pedido recebido</option><option>Cotação enviada</option><option>Confirmado</option><option>Em trânsito</option><option>Desalfandegamento</option><option>Pronto para levantar</option><option>Entregue</option><option>Cancelado</option></select></div><div class="field"><label>Nota para o cliente (visível, máx. 300)</label><input id="crmPublic" maxlength="300" placeholder="Ex.: Chegada prevista na próxima semana"></div><div class="two"><div class="field"><label>Valor cotado (MT)</label><input id="crmQuote" type="number" min="0" step="1" placeholder="Ex.: 4500"></div><div class="field"><label>Envio</label><select id="crmShip"><option value="">Por definir</option><option>Aéreo</option><option>Marítimo</option></select></div></div><label class="check"><input type="checkbox" id="crmNoBc"> Não quer receber mensagens de divulgação (fica fora do broadcast)</label><div class="field"><label>Notas de pré-atendimento</label><textarea id="crmNotes" placeholder="Necessidade, orçamento, urgência, próximos passos..."></textarea></div><div class="modal-actions"><button type="button" class="small-btn" onclick="closeLeadModal()">Cancelar</button><button class="btn" type="submit">Guardar cliente</button></div></form></div></div>
+<div class="modal" id="teamModal"><div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle"><div class="modal-head"><h3 id="teamModalTitle"></h3><button class="close" onclick="closeModal('teamModal')" aria-label="Fechar">✕</button></div><div id="teamModalBody"></div></div></div>
+<dialog class="pdlg" id="supDlg" aria-labelledby="supTitle"><button type="button" class="x" aria-label="Fechar">✕</button><div id="supBody"></div></dialog>
+<div class="notice" id="notice" hidden role="note"><span id="noticeText"></span><button type="button" id="noticeX" aria-label="Fechar aviso">✕</button></div>
 <div class="dock" id="dock" role="group" aria-label="Preferências"><button type="button" class="dock-toggle" id="dockToggle" aria-label="Mostrar preferências" aria-expanded="false">⚙</button><button type="button" id="langBtn" aria-label="Mudar idioma">EN</button><button type="button" id="themeBtn" aria-label="Alternar modo claro/escuro">☀</button></div>
 <dialog class="pdlg" id="helpDlg" aria-labelledby="helpTitle"><button type="button" class="x" aria-label="Fechar">✕</button><div id="helpBody"></div></dialog>
 <dialog class="pdlg" id="pDlg"><button type="button" class="x" aria-label="Fechar">✕</button><div id="pBody"></div></dialog>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
 <script src="js/config.js"></script>
-<script src="js/app.js?v=11"></script>
-<script src="js/content.js?v=11"></script>
-<script src="js/catalog.js?v=11"></script>
-<script src="js/guide.js?v=11"></script>
-<script src="js/i18n.js?v=11"></script>
-<script src="js/fx.js?v=11"></script>
+<script src="js/app.js?v=12"></script>
+<script src="js/content.js?v=12"></script>
+<script src="js/catalog.js?v=12"></script>
+<script src="js/guide.js?v=12"></script>
+<script src="js/i18n.js?v=12"></script>
+<script src="js/fx.js?v=12"></script>
+<script src="js/site.js?v=1"></script>
+<script src="js/team.js?v=1"></script>
 </body>
 </html>

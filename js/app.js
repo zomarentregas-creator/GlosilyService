@@ -7,7 +7,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const CFG=window.GLOSILY_CONFIG||{};
 const configured=!!(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&window.supabase);
 const db=configured?window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true}}):null;
+const fmtMT=n=>String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' MT';
 const T=s=>(window.glosilyT?window.glosilyT(s):s);
+window.glosilyDB=db;
 function track(name,data){try{if(!db||navigator.doNotTrack==='1')return;db.from('events').insert({name,data:data||null}).then(()=>{},()=>{})}catch(e){}}
 try{if(!sessionStorage.getItem('pv')){sessionStorage.setItem('pv','1');track('pageview')}}catch(e){}
 
@@ -159,7 +161,7 @@ function openModal(id){lastFocus=document.activeElement;$(id).classList.add('sho
 function closeModal(id){$(id).classList.remove('show');if(lastFocus&&lastFocus.focus)lastFocus.focus();lastFocus=null}
 document.addEventListener('keydown',e=>{
   const m=document.querySelector('.modal.show');if(!m)return;
-  if(e.key==='Escape'){e.preventDefault();m.id==='loginModal'?closeLogin():closeLeadModal();return}
+  if(e.key==='Escape'){e.preventDefault();m.id==='loginModal'?closeLogin():m.id==='leadModal'?closeLeadModal():closeModal(m.id);return}
   if(e.key!=='Tab')return;
   const f=[...m.querySelectorAll('button,input,select,textarea,a[href]')].filter(x=>!x.disabled&&x.type!=='hidden'&&x.offsetParent);
   if(!f.length)return;const a=f[0],z=f[f.length-1];
@@ -195,7 +197,7 @@ $('loginForm').addEventListener('submit',async e=>{
 
 async function enterAdmin(){
   $('admin').classList.add('show');
-  await Promise.all([loadLeads(),loadAdminSettings()]);
+  await Promise.all([loadLeads(),loadAdminSettings(),window.teamEnter?teamEnter():null]);
 }
 function closeAdmin(){$('admin').classList.remove('show')}
 async function logout(){
@@ -209,13 +211,22 @@ if(db)db.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')closeAdmin()});
 // ---------------------------------------------------------------------------
 // Área de gestão
 // ---------------------------------------------------------------------------
+const TABS={leads:['Clientes e pedidos','Pedidos de orçamento, fase de cada encomenda e contacto com o cliente.'],
+  support:['Assistência','Pedidos de ajuda enviados pelos clientes no site.'],
+  broadcast:['Broadcast','Mensagens preparadas para vários clientes de uma vez, enviadas por si no WhatsApp.'],
+  products:['Produtos e preços','O que aparece no catálogo do site: fotos, descrições, preços e disponibilidade.'],
+  content:['Conteúdos do site','Textos, aviso, dados do negócio, perguntas frequentes, opiniões e categorias.'],
+  overview:['Visão geral','Resumo dos pedidos e das visitas.'],
+  settings:['Configurações','Contactos da empresa usados no site.']};
 function showTab(tab,btn){
-  ['Leads','Overview','Settings'].forEach(x=>$('tab'+x).style.display='none');
-  $('tab'+tab[0].toUpperCase()+tab.slice(1)).style.display='block';
-  document.querySelectorAll('.sidebtn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  $('adminTitle').textContent=tab==='leads'?'Clientes e pedidos':tab==='overview'?'Visão geral':'Configurações';
+  Object.keys(TABS).forEach(k=>{const el=$('tab'+k[0].toUpperCase()+k.slice(1));if(el)el.style.display=k===tab?'block':'none'});
+  document.querySelectorAll('.sidebtn[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  const ab=document.querySelector(`.sidebtn[data-tab="${tab}"]`);if(ab&&ab.scrollIntoView&&innerWidth<=800)ab.scrollIntoView({inline:'nearest',block:'nearest'});
+  $('adminTitle').textContent=TABS[tab][0];$('adminSub').textContent=TABS[tab][1];
+  $('leadStats').style.display=tab==='leads'?'':'none';$('adminAction').style.display=tab==='leads'?'':'none';
   if(tab==='overview')renderOverview();
+  if(window.teamTab)teamTab(tab);
+  $('admin').querySelector('.admin-main').scrollTop=0;
 }
 
 async function loadLeads(){
@@ -233,9 +244,9 @@ function updateStats(){
 }
 
 function renderLeads(){
-  const q=($('search')?.value||'').toLowerCase(),st=$('filterStatus')?.value||'';
-  const data=leads.filter(x=>(!st||x.status===st)&&[x.name,x.phone,x.email,x.product].join(' ').toLowerCase().includes(q));
-  $('leadRows').innerHTML=data.length?data.map(x=>`<tr><td><b>${esc(x.name)}</b><br><span style="color:#87918a">${esc(x.email||'Sem e-mail')}</span><br><span style=\"color:#87918a;font-size:11px\">${esc(x.track_code||'')}</span></td><td>${esc(x.product)}${x.quantity?`<br><span style="color:#87918a">${esc(x.quantity)}</span>`:''}</td><td>${esc(x.phone)}</td><td><span class="status ${esc(x.status)}">${esc(x.status)}</span></td><td>${new Date(x.created_at).toLocaleDateString('pt-PT')}</td><td><div class="row-actions"><button class="iconbtn" onclick="editLead('${esc(x.id)}')">Editar</button><button class="iconbtn" onclick="routeLead('${esc(x.id)}')">Contactar</button><button class="iconbtn" onclick="deleteLead('${esc(x.id)}')">Apagar</button></div></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Ainda não existem clientes com estes critérios.</td></tr>';
+  const q=($('search')?.value||'').toLowerCase(),st=$('filterStatus')?.value||'',sg=$('filterStage')?.value||'';
+  const data=leads.filter(x=>(!st||x.status===st)&&(!sg||x.stage===sg)&&[x.name,x.phone,x.email,x.product,x.track_code].join(' ').toLowerCase().includes(q));
+  $('leadRows').innerHTML=data.length?data.map(x=>`<tr><td><b>${esc(x.name)}</b><br><span style="color:#87918a">${esc(x.email||'Sem e-mail')}</span><br><span style=\"color:#87918a;font-size:11px\">${esc(x.track_code||'')}</span></td><td>${esc(x.product)}${x.quantity?`<br><span style="color:#87918a">${esc(x.quantity)}</span>`:''}</td><td>${esc(x.phone)}</td><td><span class="status ${esc(x.status)}">${esc(x.status)}</span><br><span class="stage-txt">${esc(x.stage||'')}</span>${x.quote_amount!=null?`<br><span class="stage-txt">${fmtMT(x.quote_amount)}${x.shipping?' · '+esc(x.shipping):''}</span>`:''}</td><td>${new Date(x.created_at).toLocaleDateString('pt-PT')}</td><td><div class="row-actions"><button class="iconbtn" onclick="editLead('${esc(x.id)}')">Editar</button><button class="iconbtn" onclick="routeLead('${esc(x.id)}')">Contactar</button><button class="iconbtn" onclick="deleteLead('${esc(x.id)}')">Apagar</button></div></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Ainda não existem clientes com estes critérios.</td></tr>';
   updateStats();
 }
 
@@ -260,6 +271,7 @@ function editLead(id){
   $('crmNotes').value=x.notes||'';
   $('crmStage').value=x.stage||'Pedido recebido';
   $('crmPublic').value=x.public_note||'';
+  $('crmQuote').value=x.quote_amount??'';$('crmShip').value=x.shipping||'';$('crmNoBc').checked=!!x.no_broadcast;
   $('modalTitle').textContent='Editar cliente';
   openModal('leadModal');
 }
@@ -276,7 +288,10 @@ $('crmForm').addEventListener('submit',async e=>{
     status:$('crmStatus').value,
     notes:$('crmNotes').value.trim()||null,
     stage:$('crmStage').value,
-    public_note:$('crmPublic').value.trim()||null
+    public_note:$('crmPublic').value.trim()||null,
+    quote_amount:$('crmQuote').value===''?null:Number($('crmQuote').value),
+    shipping:$('crmShip').value||null,
+    no_broadcast:$('crmNoBc').checked
   };
   const {error}=id?await db.from('leads').update(row).eq('id',id):await db.from('leads').insert({...row,source:'manual'});
   if(error){toast('Erro ao guardar o cliente.');return}
@@ -301,7 +316,8 @@ async function routeLead(id){
   const link=x.track_code?`${siteUrl()}?pedido=${x.track_code}#acompanhar`:'';
   const stage=x.stage&&x.stage!=='Pedido recebido'?` O seu pedido está na fase "${x.stage}".`:'';
   const note=x.public_note?` ${x.public_note}`:'';
-  const msg=`Olá ${x.name}, recebemos o seu pedido de ${x.product}${x.quantity?' ('+x.quantity+')':''}.${stage}${note}`+(x.track_code?` Pode acompanhá-lo com o código ${x.track_code} e os 4 últimos dígitos do seu telefone: ${link}`:' Gostaríamos de dar seguimento ao seu atendimento.');
+  const quote=x.quote_amount!=null?` Valor da cotação: ${fmtMT(x.quote_amount)}${x.shipping?' (envio '+x.shipping.toLowerCase()+')':''}.`:'';
+  const msg=`Olá ${x.name}, recebemos o seu pedido de ${x.product}${x.quantity?' ('+x.quantity+')':''}.${stage}${quote}${note}`+(x.track_code?` Pode acompanhá-lo com o código ${x.track_code} e os 4 últimos dígitos do seu telefone: ${link}`:' Gostaríamos de dar seguimento ao seu atendimento.');
   const prefersEmail=x.channel==='E-mail'&&x.email;
   const digits=x.phone.replace(/\D/g,'');
   if(prefersEmail){

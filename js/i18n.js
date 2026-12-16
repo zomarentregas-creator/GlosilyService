@@ -49,10 +49,10 @@ const D={
 'O meu pedido GlosilyService: ':'My GlosilyService order: ','. Para acompanhar: ':'. To track it: ',
 'Confirme o número de telefone. Exemplo: 84 123 4567 ou +258 84 123 4567.':'Please check the phone number. Example: 84 123 4567 or +258 84 123 4567.',
 'Já recebemos vários pedidos deste número na última hora. Tente mais tarde ou fale connosco pelo WhatsApp.':'We already received several requests from this number in the last hour. Please try later or talk to us on WhatsApp.',
-'Pedido recebido':'Order received','Cotação enviada':'Quote sent','Confirmado':'Confirmed','Em trânsito':'In transit','Desalfandegamento':'Customs clearance','Pronto para levantar':'Ready for pickup','Entregue':'Delivered'};
+'Precisa de ajuda com um pedido ou produto?':'Need help with an order or product?','Pedir assistência':'Get help','Assistência':'Help','Fechar aviso':'Close notice','Pedido recebido':'Order received','Cotação enviada':'Quote sent','Confirmado':'Confirmed','Em trânsito':'In transit','Desalfandegamento':'Customs clearance','Pronto para levantar':'Ready for pickup','Entregue':'Delivered'};
 const get=(k,d)=>{try{return localStorage.getItem(k)}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let lang=get('lang')==='en'?'en':'pt';
-window.glosilyT=s=>(lang==='en'&&D[s])||s;
+window.glosilyT=s=>(lang==='en'&&D[s])||s;window.glosilyDict=D;
 document.querySelectorAll('select option').forEach(o=>{if(!o.hasAttribute('value'))o.value=o.textContent.trim()});
 const SC='header,main,footer,.dock,.skip,.guide',DYN='#catalog,#filters,#faqList,#quotes,#estimate,#trackResult,#pBody,#facts,#contactList,#footContact,#confirmCode,#responseNote,#helpBody,#cats,#catCredit,#shipCredit';
 const orig=new WeakMap(),T=document.title,M=document.querySelector('meta[name=description]'),MD=M&&M.content;
